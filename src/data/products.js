@@ -24,7 +24,7 @@ export const HOME_SHOWCASE = [
   {
     kind: t('Prodotto', 'Product'),
     name: 'Archiviart',
-    text: t("Il passaporto digitale delle opere d'arte: archivio, provenienza e certificati verificabili.", 'The digital passport for works of art: archive, provenance and verifiable certificates.'),
+    text: t("Il passaporto digitale delle opere d'arte. Digitalizza, tutela e organizza il patrimonio artistico e documentale: provenienza, proprietari e perizie in un archivio ricercabile, con certificati NFC verificabili da chiunque.", 'The digital passport for works of art. It digitises, protects and organises artistic and documentary heritage: provenance, owners and appraisals in a searchable archive, with NFC certificates that anyone can verify.'),
     to: 'archiviart',
   },
   {

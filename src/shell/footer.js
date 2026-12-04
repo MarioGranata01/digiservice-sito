@@ -8,7 +8,7 @@ import logo from '../assets/logo.png';
 
 const COLUMNS = [
   { title: t('Servizi', 'Services'), pages: SERVICE_IDS },
-  { title: t('Azienda', 'Company'), pages: ['chi-siamo', 'mission-e-valori', 'formazione-e-innovazione', 'lavora-con-noi'] },
+  { title: t('Azienda', 'Company'), pages: ['chi-siamo', 'lavora-con-noi'] },
   { title: t('Prodotti e progetti', 'Products and projects'), pages: ['timesheet-connect-cloud', 'archiviart', 'scadenzario', 'sigenera', 'blog', 'eventi'] },
 ];
 
