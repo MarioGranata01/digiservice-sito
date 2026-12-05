@@ -10,10 +10,14 @@ const MENU = ['home', 'azienda', 'servizi', 'prodotti', 'progetti', 'news-eventi
 const SUB_LABELS = {
   servizi: t('Tutti i servizi', 'All services'),
   'lavora-con-noi': t('Cultura e posizioni aperte', 'Culture and open positions'),
+  'timesheet-connect-cloud': 'TimeSheet Connect',
 };
 
+/* Pagine che restano raggiungibili (link interni, mappa del sito) ma non compaiono nei sottomenu */
+const HIDDEN_IN_MENU = ['mission-e-valori', 'formazione-e-innovazione'];
+
 /* Le pagine "hub" non si ripetono nel proprio sottomenu, salvo quelle con un'etichetta dedicata */
-const subPages = (g) => g.pages.filter((id) => id !== g.id || SUB_LABELS[id]);
+const subPages = (g) => g.pages.filter((id) => (id !== g.id || SUB_LABELS[id]) && !HIDDEN_IN_MENU.includes(id));
 
 /* Sottomenu su due colonne (molte voci) */
 const WIDE = ['servizi'];

@@ -1,7 +1,7 @@
 /* Contenitori, sezioni e griglie. */
 .in { max-width: 1600px; margin: 0 auto; padding-left: max(clamp(20px, 4cqi, 56px), env(safe-area-inset-left, 0px)); padding-right: max(clamp(20px, 4cqi, 56px), env(safe-area-inset-right, 0px)); }
 
-.sec { padding: clamp(56px, 8cqi, 120px) 0; }
+.sec { padding: clamp(44px, 5.5cqi, 84px) 0; }
 .sec.alt { background: var(--nebbia); }
 .sec.tight { padding-top: 0; }
 .sec--related { padding-top: clamp(24px, 3cqi, 40px); }
