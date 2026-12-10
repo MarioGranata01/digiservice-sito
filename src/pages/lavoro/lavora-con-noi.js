@@ -22,7 +22,6 @@ const positionCard = (title) => card({
 
 export default () => [
   hero({
-    crumb: [[t('Lavora con noi', 'Careers')]],
     label: t('Lavora con noi', 'Careers'),
     title: t('Lavora con noi: costruisci il software {di domani}.', "Careers: build {tomorrow's} software."),
     lead: t('Un team giovane e multiculturale che costruisce software, cloud e soluzioni di intelligenza artificiale.', 'A young, multicultural team building software, cloud and artificial intelligence solutions.'),

@@ -8,7 +8,6 @@ import { t } from '../../lib/i18n.js';
 
 export default () => [
   hero({
-    crumb: [[t('Prodotti', 'Products')]],
     label: t('Prodotti', 'Products'),
     title: t('I nostri {prodotti} software.', 'Our software {products}.'),
     lead: t('Oltre alla consulenza e allo sviluppo su misura, Digiservice sviluppa e commercializza software propri: TimeSheet Connect Cloud, Archiviart e Scadenzario.', 'Alongside consulting and custom development, Digiservice develops and markets its own software: TimeSheet Connect Cloud, Archiviart and Scadenzario.'),

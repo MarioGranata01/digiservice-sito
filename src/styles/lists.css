@@ -10,10 +10,14 @@
 .tl b { font: 800 22px var(--fd); color: var(--rosso-h); }
 
 /* Passi numerati */
-.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-.steps > div { border-top: 3px solid var(--rosso); padding-top: 18px; display: flex; flex-direction: column; gap: 8px; }
-.steps span { font: 600 12px var(--fm); color: var(--rosso-h); letter-spacing: .12em; }
+/* Passi del metodo: card bianche unite da un percorso tratteggiato che passa per i numeri */
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; position: relative; }
+.steps::before { content: ""; position: absolute; left: 0; right: 0; top: 47px; border-top: 2px dashed rgba(var(--rosso-rgb), .3); }
+.steps > div { position: relative; background: var(--bianco); border: 1px solid var(--linea); border-radius: 22px; padding: 28px 26px 30px; display: flex; flex-direction: column; gap: 10px; transition: border-color .3s, box-shadow .3s; }
+.steps > div:hover { border-color: var(--border-red); box-shadow: var(--sh-red); }
+.steps span { width: 40px; height: 40px; border-radius: 50%; background: var(--rosso); color: var(--bianco); display: grid; place-items: center; font: 700 13px var(--fm); letter-spacing: .04em; box-shadow: 0 0 0 6px var(--rosso-t); margin-bottom: 8px; }
 .steps p { color: var(--grigio); font-size: 15px; }
+@media (prefers-reduced-motion: reduce) { .steps > div { transition: none; } }
 
 /* FAQ */
 .faq { display: grid; gap: 10px; max-width: 56em; }
@@ -54,6 +58,7 @@
 
 @container st (max-width: 980px) {
   .steps { grid-template-columns: repeat(2, 1fr); }
+  .steps::before { display: none; }
   .tl div { grid-template-columns: 90px 1fr; }
   .evrow { grid-template-columns: 1fr; gap: 8px; }
   .logos { grid-template-columns: repeat(3, 1fr); }

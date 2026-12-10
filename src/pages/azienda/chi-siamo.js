@@ -1,12 +1,12 @@
 import { hero } from '../../components/hero.js';
-import { section, splitSection, featureBanner } from '../../components/sections.js';
-import { sectionHead, note, todo } from '../../components/text.js';
-import { box, grid, titledBoxes } from '../../components/cards.js';
-import { timeline, steps } from '../../components/lists.js';
-import { primary, outline, link } from '../../components/links.js';
-import { addressHtml } from '../../data/company.js';
+import { section, featureBanner } from '../../components/sections.js';
+import { sectionHead, label } from '../../components/text.js';
+import { box, grid } from '../../components/cards.js';
+import { steps, chips } from '../../components/lists.js';
+import { primary, arrow, link, scrollLink } from '../../components/links.js';
 import { VALUES } from '../../data/values.js';
-import { ABOUT_PHOTO, ABOUT_PHOTO_HINT, MISSION, HISTORY, STORY, APPROACH, TRAINING, SKILLS } from '../../data/about-page.js';
+import { ABOUT_PHOTO, ABOUT_PHOTO_HINT, ABOUT_INTRO, MISSION, VALUES_INTRO, APPROACH, TRAINING, CERTIFICATIONS, CLAUDE_PARTNER } from '../../data/about-page.js';
+import logo from '../../assets/logo.png';
 import { each, pad2 } from '../../lib/html.js';
 import { t } from '../../lib/i18n.js';
 
@@ -17,47 +17,52 @@ const photo = () => (ABOUT_PHOTO
   ? `<figure class="photo"><img src="${ABOUT_PHOTO}" alt="${t('Il team Digiservice', 'The Digiservice team')}"></figure>`
   : `<figure class="photo photo--empty">${CAMERA}<figcaption>${t('Foto', 'Photo')}: ${ABOUT_PHOTO_HINT}</figcaption></figure>`);
 
+/* Presentazione dei valori, poi le card con la descrizione completa */
 const valueCards = () =>
-  `<div class="vals">${each(VALUES, ({ title, short }, i) => `<article class="val"><span class="num">${pad2(i + 1)}</span><h3 class="h3">${title}</h3><p>${short}</p></article>`)}</div>`;
+  `<div class="vals-head">${label(t('I nostri valori', 'Our values'))}<p>${VALUES_INTRO}</p></div>`
+  + `<div class="vals">${each(VALUES, ({ title, text }, i) => `<article class="val"><span class="num">${pad2(i + 1)}</span><h3 class="h3">${title}</h3><p>${text}</p></article>`)}</div>`;
 
 const trainingBoxes = () => grid(TRAINING.map((b) => box({
   title: b.title,
   text: b.text,
-  body: b.note ? `<p>${b.note}</p>` : link(b.link[0], b.link[1], 'arrow'),
+  body: b.scroll ? scrollLink(b.scroll[0], b.scroll[1], 'arrow') : link(b.link[0], b.link[1], 'arrow'),
 })));
+
+/* Riquadro Claude Partner Network: testo e quattro punti a sinistra; a destra logo Digiservice sopra il badge (o segnaposto) */
+const claudePartner = () => {
+  const c = CLAUDE_PARTNER;
+  const img = c.image
+    ? `<figure class="cpn-logos"><img class="cpn-ds" src="${logo}" alt="Digiservice"><span class="cpn-sep" aria-hidden="true"></span><img class="cpn-badge" src="${c.image}" alt="Claude Partner Network"></figure>`
+    : `<figure class="photo photo--empty">${CAMERA}<figcaption>${t('Immagine', 'Image')}: ${c.imageHint}</figcaption></figure>`;
+  return featureBanner({
+    label: 'Claude Partner Network',
+    title: c.title,
+    lead: c.lead,
+    body: `<ul class="cpn-points">${each(c.points, (p) => `<li><b>${p.title}</b><span>${p.text}</span></li>`)}</ul><p class="cpn-close">${c.closing}</p>`,
+    actions: [arrow(...c.link)],
+    visual: img,
+  });
+};
+
+/* Pannello delle certificazioni: un gruppo per colonna, nomi come etichette */
+const certifications = () => `<div class="certs" id="certificazioni">
+${label(t('Le certificazioni del team', "The team's certifications"))}
+<div class="certs-g">${each(CERTIFICATIONS, ({ group, items }) => `<div><h3>${group}</h3>${chips(items)}</div>`)}</div>
+</div>`;
 
 export default () => [
   hero({
-    crumb: [[t('Azienda', 'Company'), 'azienda'], [t('Chi siamo', 'About us')]],
-    label: t('Azienda · Chi siamo', 'Company · About us'),
     title: t('Consulenza ICT {a Rende}, dal 2022.', 'ICT consulting {in Rende}, since 2022.'),
-    lead: t('Progettiamo, sviluppiamo e facciamo evolvere soluzioni digitali su misura.', 'We design, build and evolve custom digital solutions.'),
-    actions: [primary('servizi', t('I nostri servizi', 'Our services')), outline('contatti', t('Contattaci', 'Contact us'))],
+    lead: ABOUT_INTRO,
+    actions: [primary('servizi', t('I nostri servizi', 'Our services'))],
     visual: photo(),
   }),
 
-  section({ tight: true }, sectionHead(t('Missione e valori', 'Mission and values'), t('Tecnologia che nasce da {chi la usa}', 'Technology born from {the people who use it}'), MISSION) + valueCards()),
+  section({ tight: true, cls: 'snug head-wide' }, sectionHead(t('Missione e valori', 'Mission and values'), t('Tecnologia che nasce da {chi la usa}', 'Technology born from {the people who use it}'), MISSION) + valueCards()),
 
-  splitSection({
-    alt: true,
-    prose: true,
-    label: t('La nostra storia', 'Our story'),
-    title: t("Dal 2022, {un passo} dopo l'altro", 'Since 2022, {one step} at a time'),
-    body: `<p>${STORY}</p>`,
-    aside: timeline(HISTORY),
-  }),
+  section({ alt: true, cls: 'snug' }, sectionHead(t('Il nostro approccio', 'Our approach'), t('Quattro passi, {sempre gli stessi}', 'Four steps, {every time}')) + steps(APPROACH)),
 
-  section({}, sectionHead(t('Il nostro approccio', 'Our approach'), t('Quattro passi, {sempre gli stessi}', 'Four steps, {every time}')) + steps(APPROACH)),
+  section({ cls: 'snug' }, claudePartner()),
 
-  section({ alt: true }, sectionHead(t('Formazione e innovazione', 'Training & innovation'), t('{Crescere insieme} per innovare meglio', '{Growing together} to innovate better')) + trainingBoxes()),
-
-  section({}, sectionHead(t('Le competenze del team', "The team's skills"), t('Tante competenze, {un solo} team', 'Many skills, {one} team'))
-    + titledBoxes(SKILLS)
-    + note(`${t('Numero di persone, ruoli e profili del team', 'Team size, roles and profiles')}: ${todo()}`)),
-
-  section({ tight: true }, featureBanner({
-    label: t('Dove siamo', 'Where we are'),
-    title: addressHtml(),
-    actions: [primary('contatti', t('Contattaci', 'Contact us'))],
-  })),
+  section({ alt: true, cls: 'snug' }, sectionHead(t('Formazione e innovazione', 'Training & innovation'), t('{Crescere insieme} per innovare meglio', '{Growing together} to innovate better')) + trainingBoxes() + certifications()),
 ].join('');

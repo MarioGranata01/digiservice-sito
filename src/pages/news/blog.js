@@ -12,7 +12,6 @@ export default () => {
   const [featured, ...others] = ARTICLES;
   return [
     hero({
-      crumb: [[t('News ed eventi', 'News & events'), 'news-eventi'], ['Blog']],
       label: 'Blog',
       title: t('Il blog di {Digiservice}.', 'The {Digiservice} blog.'),
       lead: t('Idee e casi pratici su intelligenza artificiale, cloud, sviluppo software, DevOps e innovazione.', 'Ideas and practical cases on artificial intelligence, cloud, software development, DevOps and innovation.'),

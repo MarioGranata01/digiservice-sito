@@ -3,11 +3,13 @@
 
 .sec { padding: clamp(44px, 5.5cqi, 84px) 0; }
 .sec.alt { background: var(--nebbia); }
+.sec.snug { padding-block: clamp(32px, 3.5cqi, 52px); }
 .sec.tight { padding-top: 0; }
 .sec--related { padding-top: clamp(24px, 3cqi, 40px); }
 
 .sec-head { display: flex; flex-direction: column; gap: 14px; margin-bottom: clamp(24px, 3.4cqi, 46px); max-width: 46em; }
 .sec-head .lead { max-width: 40em; }
+.sec.head-wide .sec-head, .sec.head-wide .sec-head .lead { max-width: none; }
 
 /* Due colonne: testo + visual */
 .split { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(24px, 5cqi, 80px); align-items: center; }

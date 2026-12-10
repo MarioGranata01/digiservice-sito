@@ -22,12 +22,28 @@
 .fw--tall { min-height: 360px; }
 .fw--narrow { max-width: 720px; margin: auto; }
 
+/* Banner con un'immagine a destra al posto della scena (es. Claude Partner Network in Chi siamo) */
+.banner-visual--html { min-height: 0; display: flex; align-items: center; padding: clamp(20px, 3cqi, 44px) clamp(20px, 3cqi, 44px) clamp(20px, 3cqi, 44px) 0; }
+.banner-visual--html .photo { height: auto; }
+.cpn-logos { margin: 0; width: 100%; background: var(--bianco); border: 1px solid var(--linea); border-radius: 32px; padding: clamp(32px, 4.5cqi, 64px) clamp(24px, 3cqi, 48px); display: flex; flex-direction: column; align-items: center; gap: clamp(22px, 2.6cqi, 34px); }
+.cpn-logos img { display: block; height: auto; }
+.cpn-ds { width: min(60%, 280px); }
+.cpn-sep { width: 48px; height: 2px; background: var(--rosso); }
+.cpn-badge { width: min(80%, 380px); }
+.cpn-points { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 28px; margin: 4px 0; }
+.cpn-points li { display: flex; flex-direction: column; gap: 4px; padding-left: 16px; border-left: 2px solid var(--rosso); }
+.cpn-points b { font: 800 16px/1.25 var(--fd); letter-spacing: -.01em; }
+.cpn-points span { color: var(--grigio); font-size: 15px; }
+.cpn-close { font-weight: 600; color: var(--ink); }
+
 @container st (max-width: 980px) {
   .banner, .cta-block { grid-template-columns: 1fr; }
   .banner-visual { min-height: 260px; }
+  .banner-visual--html { min-height: 0; padding: 0 clamp(20px, 4cqi, 44px) clamp(20px, 4cqi, 44px); }
 }
 @container st (max-width: 640px) {
   .band { padding: 24px; }
+  .cpn-points { grid-template-columns: 1fr; }
 }
 
 

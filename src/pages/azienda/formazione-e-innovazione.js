@@ -9,8 +9,6 @@ import { t } from '../../lib/i18n.js';
 
 export default () => [
   hero({
-    crumb: [[t('Azienda', 'Company'), 'azienda'], [t('Formazione e innovazione', 'Training & innovation')]],
-    label: t('Azienda · Formazione e innovazione', 'Company · Training & innovation'),
     title: t('{Crescere insieme} per innovare meglio.', '{Growing together} to innovate better.'),
     lead: t('Una tecnologia che cambia ogni anno richiede competenze che cambiano con lei.', 'Technology that changes every year calls for skills that change with it.'),
     actions: [primary('lavora-con-noi', t('Lavora con noi', 'Careers')), outline('eventi', t('Tutti gli eventi', 'All events'))],

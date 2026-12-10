@@ -42,6 +42,8 @@
 .box .ico { width: 34px; height: 34px; border-radius: 10px; background: var(--rosso-t); display: grid; place-items: center; color: var(--rosso-h); font: 700 14px var(--fm); }
 
 /* Valori aziendali */
+.vals-head { display: flex; flex-direction: column; gap: 10px; margin: clamp(28px, 3.4cqi, 44px) 0 22px; }
+.vals-head p:not(.lab) { color: var(--grigio); max-width: 40em; }
 .vals { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .val { background: #fff; border: 1px solid var(--linea); border-radius: 26px; padding: 28px; display: flex; flex-direction: column; gap: 12px; transition: .25s; position: relative; overflow: hidden; }
 .val::before { content: ""; position: absolute; left: 0; top: 0; height: 4px; width: 44px; background: var(--rosso); transition: width .35s; }
@@ -49,6 +51,13 @@
 .val:hover::before { width: 100%; }
 .val p { color: var(--grigio); font-size: 15.5px; }
 .num { font: 800 48px/1 var(--fd); color: transparent; -webkit-text-stroke: 1.5px var(--rosso); letter-spacing: -.04em; }
+
+/* Certificazioni del team (Chi siamo) */
+.certs { margin-top: 22px; border: 1px solid var(--linea); border-radius: 24px; padding: clamp(24px, 2.6cqi, 36px); background: var(--crema); display: flex; flex-direction: column; gap: 22px; scroll-margin-top: 120px; }
+.certs-g { display: grid; grid-template-columns: 1fr 1.6fr 1.4fr; gap: clamp(20px, 2.6cqi, 40px); }
+.certs-g h3 { font: 800 17px/1.2 var(--fd); letter-spacing: -.01em; margin-bottom: 12px; }
+.certs .chips { gap: 8px; }
+.certs .chips > * { font: 500 13px var(--fb); padding: 7px 14px; }
 
 /* Piani tariffari */
 .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -64,6 +73,7 @@
   .split.rev > .vis { order: 0; }
   .plans { grid-template-columns: 1fr; }
   .vals { grid-template-columns: 1fr 1fr; }
+  .certs-g { grid-template-columns: 1fr; }
 }
 @container st (max-width: 640px) {
   .vals { grid-template-columns: 1fr; }

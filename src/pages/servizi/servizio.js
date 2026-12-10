@@ -18,7 +18,6 @@ export default (id) => () => {
   const s = getService(id);
   return [
     hero({
-      crumb: [[t('Servizi', 'Services'), 'servizi'], [s.title]],
       label: `${t('Servizi', 'Services')} · ${s.label ?? s.title}`,
       title: s.heroTitle,
       lead: s.lead,

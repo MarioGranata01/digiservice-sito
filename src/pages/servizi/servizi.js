@@ -8,7 +8,6 @@ import { t } from '../../lib/i18n.js';
 
 export default () => [
   hero({
-    crumb: [[t('Servizi', 'Services')]],
     label: t('Servizi', 'Services'),
     title: t('Servizi ICT per progettare e far evolvere le tue {soluzioni digitali}.', 'ICT services to design and evolve your {digital solutions}.'),
     lead: t("Dal software su misura al cloud, dall'intelligenza artificiale ai test: sette aree di competenza che lavorano insieme, con un unico interlocutore.", 'From custom software to the cloud, from artificial intelligence to testing: seven areas of expertise working together, with a single point of contact.'),

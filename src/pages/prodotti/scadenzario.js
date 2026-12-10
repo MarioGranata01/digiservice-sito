@@ -24,7 +24,6 @@ ${each([1, 2, 3, 4], () => `<div class="ln">${TODO}<i>—</i></div>`)}
 
 export default () => [
   hero({
-    crumb: [[t('Prodotti', 'Products'), 'prodotti'], ['Scadenzario']],
     label: t('Prodotto Digiservice', 'A Digiservice product'),
     title: t('Scadenzario: {[titolo da inserire]}', 'Scadenzario: {[title to be added]}'),
     lead: t('Gestisci e monitora facilmente scadenze, progetti e attività. Organizza i tuoi impegni, ricevi notifiche sulle scadenze imminenti e tieni tutto sotto controllo con una visualizzazione semplice e intuitiva.', 'Easily manage and monitor deadlines, projects and tasks. Organise your commitments, get notified of upcoming deadlines and keep everything under control with a simple, intuitive view.'),
