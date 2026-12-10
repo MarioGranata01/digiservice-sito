@@ -29,7 +29,6 @@ const RESULTS = [
 
 export default () => [
   hero({
-    crumb: [[t('Progetti', 'Projects'), 'progetti'], ['SiGENERA']],
     label: t('Progetto di ricerca e sviluppo', 'Research and development project'),
     title: t('SiGENERA: ricerca applicata su IA generativa e {modelli linguistici}.', 'SiGENERA: applied research on generative AI and {language models}.'),
     lead: t("L'intelligenza artificiale generativa messa alla prova su casi d'uso reali. Un progetto di ricerca e sviluppo di cui Digiservice è impresa capofila.", 'Generative artificial intelligence put to the test on real-world use cases. A research and development project in which Digiservice is the lead partner.'),

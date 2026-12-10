@@ -13,7 +13,6 @@ const SUBPAGES = [
 
 export default () => [
   hero({
-    crumb: [[t('Azienda', 'Company')]],
     label: t('Azienda', 'Company'),
     title: t('{Persone}, metodo e tecnologia.', '{People}, method and technology.'),
     lead: t('Digiservice è una società di consulenza ICT giovane e dinamica. Qui trovi chi siamo, come lavoriamo e in cosa crediamo.', 'Digiservice is a young, dynamic ICT consultancy. Here you can find out who we are, how we work and what we believe in.'),

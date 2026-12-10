@@ -105,7 +105,6 @@ ${each([[t('Oggi', 'Today'), '08:57'], [t('Ferie residue', 'Holiday left'), '—
 
 export default () => [
   hero({
-    crumb: [[t('Prodotti', 'Products'), 'prodotti'], ['TimeSheet Connect Cloud']],
     label: t('Prodotto Digiservice', 'A Digiservice product'),
     title: t("TimeSheet Connect Cloud: {presenze} e risorse umane in un'unica piattaforma.", 'TimeSheet Connect Cloud: {attendance} and human resources in a single platform.'),
     lead: t('Una piattaforma cloud che riunisce timbrature, ferie e permessi, turni, note spese e documenti. Niente fogli di calcolo né e-mail per coordinare assenze e turni: i dati sono allineati e pronti per le paghe.', 'A cloud platform that brings together clock-ins, holidays and leave, shifts, expense claims and documents. No more spreadsheets or e-mails to coordinate absences and shifts: data stays aligned and ready for payroll.'),

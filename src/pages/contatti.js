@@ -17,7 +17,6 @@ const REQUEST_TYPES = [
 
 export default () => [
   hero({
-    crumb: [[t('Contatti', 'Contact')]],
     label: t('Contatti', 'Contact'),
     title: t('Parliamo del tuo {progetto}.', "Let's talk about your {project}."),
     lead: t("Hai un'esigenza da risolvere, un processo da digitalizzare o un'idea da trasformare in software? Raccontacela: ti rispondiamo con un primo percorso concreto e senza impegno.", 'Do you have a need to address, a process to digitise or an idea to turn into software? Tell us about it: we will get back to you with a concrete first plan, with no obligation.'),

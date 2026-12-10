@@ -13,8 +13,6 @@ const valueCards = () =>
 
 export default () => [
   hero({
-    crumb: [[t('Azienda', 'Company'), 'azienda'], [t('Missione e valori', 'Mission and values')]],
-    label: t('Azienda · Missione e valori', 'Company · Mission and values'),
     title: t('Trasformiamo le sfide digitali in {opportunità} concrete di crescita.', 'We turn digital challenges into concrete growth {opportunities}.'),
     lead: t('Affianchiamo le aziende nel percorso di innovazione tecnologica.', 'We support companies on their journey of technological innovation.'),
     actions: [primary('servizi', t('I nostri servizi', 'Our services'))],

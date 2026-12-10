@@ -22,9 +22,9 @@ export const splitSection = ({ label, title, body, scene, aside, reverse, prose,
   return section({ ...opts, inner: cls('split', reverse && 'rev') }, reverse ? side + text : text + side);
 };
 
-/** Banner arrotondato con testo a sinistra e scena a destra. */
-export const featureBanner = ({ label, title, lead, body = '', actions: acts, scene }) =>
-  `<div class="banner"><div class="tx">${when(label, () => `<p class="lab">${label}</p>`)}<h2 class="h2">${accent(title)}</h2>${when(lead, () => `<p class="lead">${lead}</p>`)}${body}${actions(acts)}</div><div class="banner-visual">${canvas(scene)}</div></div>`;
+/** Banner arrotondato con testo a sinistra e, a destra, una scena o un altro elemento (visual: html, es. un'immagine). Senza nessuno dei due: solo testo. */
+export const featureBanner = ({ label, title, lead, body = '', actions: acts, scene, visual }) =>
+  `<div class="${cls('banner', !scene && !visual && 'banner--text')}"><div class="tx">${when(label, () => `<p class="lab">${label}</p>`)}<h2 class="h2">${accent(title)}</h2>${when(lead, () => `<p class="lead">${lead}</p>`)}${body}${actions(acts)}</div>${when(scene || visual, () => `<div class="${cls('banner-visual', visual && 'banner-visual--html')}">${visual ?? canvas(scene)}</div>`)}</div>`;
 
 /** Fascia rossa con frase e un pulsante. */
 export const band = (text, to, label) => `<div class="band"><h3>${text}</h3>${link(to, label, 'btn')}</div>`;

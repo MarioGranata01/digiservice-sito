@@ -15,7 +15,6 @@ const AREAS = [
 
 export default () => [
   hero({
-    crumb: [[t('Lavora con noi', 'Careers'), 'lavora-con-noi'], [t('Candidatura spontanea', 'Open application')]],
     label: t('Lavora con noi', 'Careers'),
     title: t('Non trovi la posizione giusta? {Raccontaci} chi sei.', "Can't find the right position? {Tell us} about yourself."),
     lead: t("Invia la tua candidatura spontanea: la leggiamo e ti ricontattiamo quando c'è un'opportunità adatta.", "Send us an open application: we'll read it and get back to you when a suitable opportunity comes up."),

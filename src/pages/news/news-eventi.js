@@ -9,7 +9,6 @@ import { t } from '../../lib/i18n.js';
 
 export default () => [
   hero({
-    crumb: [[t('News ed eventi', 'News & events')]],
     label: t('News ed eventi', 'News & events'),
     title: t('News ed {eventi}.', 'News & {events}.'),
     lead: t('Articoli, novità aziendali e appuntamenti di Digiservice su intelligenza artificiale, cloud e sviluppo software.', 'Articles, company news and Digiservice events on artificial intelligence, cloud and software development.'),

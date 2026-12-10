@@ -10,7 +10,6 @@ import { t } from '../../lib/i18n.js';
 
 export default () => [
   hero({
-    crumb: [[t('News ed eventi', 'News & events'), 'news-eventi'], [t('Eventi', 'Events')]],
     label: t('Eventi e community', 'Events & community'),
     title: t('Eventi e {community}.', 'Events & {community}.'),
     lead: t('Partecipiamo e contribuiamo a conferenze, meetup e iniziative con università e centri di ricerca, perché il confronto con la community è parte del nostro modo di innovare.', 'We take part in and contribute to conferences, meetups and initiatives with universities and research centres, because engaging with the community is part of how we innovate.'),

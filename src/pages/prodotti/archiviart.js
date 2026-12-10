@@ -31,7 +31,6 @@ ${each([[t('Provenienza', 'Provenance'), '✓'], [t('Proprietari', 'Owners'), '�
 
 export default () => [
   hero({
-    crumb: [[t('Prodotti', 'Products'), 'prodotti'], ['Archiviart']],
     label: t('Prodotto Digiservice', 'A Digiservice product'),
     title: t("Archiviart: il {passaporto digitale} delle opere d'arte.", 'Archiviart: the {digital passport} for works of art.'),
     lead: t("Digitalizza, tutela e organizza il patrimonio artistico e documentale, dalla storia all'attualità.", 'Digitises, protects and organises artistic and documentary heritage, past and present.'),
