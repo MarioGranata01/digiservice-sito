@@ -11,10 +11,7 @@ const page = (id, title, url, section = id) => ({ id, title, url, urlEn: url ? `
 
 export const ROUTES = [
   page('home', 'Home', '/'),
-  page('azienda', t('Azienda', 'Company'), '/azienda/'),
   page('chi-siamo', t('Chi siamo', 'About us'), '/chi-siamo/', 'azienda'),
-  page('mission-e-valori', t('Missione e valori', 'Mission and values'), '/azienda/mission-e-valori/', 'azienda'),
-  page('formazione-e-innovazione', t('Formazione e innovazione', 'Training & innovation'), '/azienda/formazione-e-innovazione/', 'azienda'),
   page('servizi', t('Servizi', 'Services'), '/servizi/'),
   ...SERVICES.map((s) => page(s.id, s.title, s.url, 'servizi')),
   page('prodotti', t('Prodotti', 'Products'), '/prodotti/'),
@@ -36,10 +33,11 @@ const byId = Object.fromEntries(ROUTES.map((r) => [r.id, r]));
 export const getRoute = (id) => byId[id];
 export const pageTitle = (id) => byId[id]?.title ?? id;
 
-/* Raggruppamenti usati da menu, footer e mappa del sito */
+/* Raggruppamenti usati da menu, footer e mappa del sito.
+ * Un gruppo senza una pagina con il proprio id (es. «Azienda») nel menu apre solo la tendina. */
 export const GROUPS = [
   { id: 'home', title: 'Home', pages: ['home'] },
-  { id: 'azienda', title: t('Azienda', 'Company'), pages: ['azienda', 'chi-siamo', 'mission-e-valori', 'formazione-e-innovazione'] },
+  { id: 'azienda', title: t('Azienda', 'Company'), pages: ['chi-siamo'] },
   { id: 'servizi', title: t('Servizi', 'Services'), pages: ['servizi', ...SERVICE_IDS] },
   { id: 'prodotti', title: t('Prodotti', 'Products'), pages: ['prodotti', 'timesheet-connect-cloud', 'archiviart', 'scadenzario'] },
   { id: 'progetti', title: t('Progetti', 'Projects'), pages: ['progetti', 'sigenera'] },

@@ -52,12 +52,15 @@
 .val p { color: var(--grigio); font-size: 15.5px; }
 .num { font: 800 48px/1 var(--fd); color: transparent; -webkit-text-stroke: 1.5px var(--rosso); letter-spacing: -.04em; }
 
-/* Certificazioni del team (Chi siamo) */
-.certs { margin-top: 22px; border: 1px solid var(--linea); border-radius: 24px; padding: clamp(24px, 2.6cqi, 36px); background: var(--crema); display: flex; flex-direction: column; gap: 22px; scroll-margin-top: 120px; }
-.certs-g { display: grid; grid-template-columns: 1fr 1.6fr 1.4fr; gap: clamp(20px, 2.6cqi, 40px); }
-.certs-g h3 { font: 800 17px/1.2 var(--fd); letter-spacing: -.01em; margin-bottom: 12px; }
-.certs .chips { gap: 8px; }
-.certs .chips > * { font: 500 13px var(--fb); padding: 7px 14px; }
+/* Certificazioni del team (Chi siamo): una riga per gruppo, nome in rosso a sinistra e titoli separati da puntini */
+.certs { margin-top: clamp(32px, 4cqi, 48px); display: flex; flex-direction: column; gap: 8px; scroll-margin-top: 120px; }
+.certs-g { display: flex; flex-direction: column; }
+.certs-g > div { display: grid; grid-template-columns: 260px 1fr; gap: 24px; align-items: baseline; padding: 18px 0; border-top: 1px solid var(--linea); }
+.certs-g > div:last-child { border-bottom: 1px solid var(--linea); }
+.certs-g h3 { font: 800 17px/1.2 var(--fd); letter-spacing: -.01em; color: var(--rosso); }
+.certs .chips { display: block; }
+.certs .chips > span { display: inline; padding: 0; border: 0; border-radius: 0; background: none; font: 400 15px/1.8 var(--fb); color: var(--ant); }
+.certs .chips > span:not(:last-child)::after { content: "  ·  "; white-space: pre; color: var(--rosso); }
 
 /* Piani tariffari */
 .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -73,7 +76,7 @@
   .split.rev > .vis { order: 0; }
   .plans { grid-template-columns: 1fr; }
   .vals { grid-template-columns: 1fr 1fr; }
-  .certs-g { grid-template-columns: 1fr; }
+  .certs-g > div { grid-template-columns: 1fr; gap: 8px; }
 }
 @container st (max-width: 640px) {
   .vals { grid-template-columns: 1fr; }

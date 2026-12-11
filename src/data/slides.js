@@ -21,7 +21,7 @@ export const SLIDES = [
     label: t('Miglioramento continuo', 'Continuous improvement'),
     title: t('Un team che {impara} ogni giorno', 'A team that {learns} every day'),
     text: t('Formazione continua per restare sempre un passo avanti.', 'Ongoing training to always stay one step ahead.'),
-    cta: { to: 'formazione-e-innovazione', label: t('Conosci il team', 'Meet the team') },
+    cta: { to: 'chi-siamo', label: t('Conosci il team', 'Meet the team') },
   },
   {
     label: 'TimeSheet Connect',

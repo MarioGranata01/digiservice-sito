@@ -1,4 +1,4 @@
-import { GROUPS, pageTitle } from '../data/routes.js';
+import { GROUPS, pageTitle, getRoute } from '../data/routes.js';
 import { each, $, $$ } from '../lib/html.js';
 import { t, href, getLang } from '../lib/i18n.js';
 import logo from '../assets/logo.png';
@@ -13,11 +13,8 @@ const SUB_LABELS = {
   'timesheet-connect-cloud': 'TimeSheet Connect',
 };
 
-/* Pagine che restano raggiungibili (link interni, mappa del sito) ma non compaiono nei sottomenu */
-const HIDDEN_IN_MENU = ['mission-e-valori', 'formazione-e-innovazione'];
-
 /* Le pagine "hub" non si ripetono nel proprio sottomenu, salvo quelle con un'etichetta dedicata */
-const subPages = (g) => g.pages.filter((id) => (id !== g.id || SUB_LABELS[id]) && !HIDDEN_IN_MENU.includes(id));
+const subPages = (g) => g.pages.filter((id) => id !== g.id || SUB_LABELS[id]);
 
 /* Sottomenu su due colonne (molte voci) */
 const WIDE = ['servizi'];
@@ -29,7 +26,11 @@ const menuItem = (id) => {
   const g = GROUPS.find((x) => x.id === id);
   const subs = subPages(g);
   if (!subs.length) return `<a class="nv-top" href="${href(id)}" data-section="${id}">${g.title}</a>`;
-  return `<div class="has"><a class="nv-top" href="${href(id)}" data-section="${id}">${g.title}${CHEVRON}</a>
+  /* Senza una pagina propria (es. «Azienda») la voce non porta da nessuna parte: apre solo la tendina */
+  const top = getRoute(id)
+    ? `<a class="nv-top" href="${href(id)}" data-section="${id}">${g.title}${CHEVRON}</a>`
+    : `<button class="nv-top" type="button" aria-haspopup="true" data-section="${id}">${g.title}${CHEVRON}</button>`;
+  return `<div class="has">${top}
 <div class="${WIDE.includes(id) ? 'sub sub--wide' : 'sub'}">${each(subs, (p) => `<a href="${href(p)}">${SUB_LABELS[p] ?? pageTitle(p)}</a>`)}</div></div>`;
 };
 
