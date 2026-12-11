@@ -219,3 +219,24 @@
 .photo--empty figcaption { font: 500 12px/1.45 var(--fm); letter-spacing: .02em; max-width: 24em; }
 .hero--page .hero-visual:has(> .photo) { border: 0; background: none; }
 .hero--page .hero-visual:has(> .photo--wide) { aspect-ratio: 2 / 1; align-self: center; overflow: visible; isolation: isolate; }
+
+/* Pagina servizio «panoramica» (layout: 'overview'): tre righe (titolo grande a sinistra, punti come testo separato da puntini),
+   poi approccio e altri servizi. Stesso stile delle certificazioni in Chi siamo. */
+.svc-ov { display: flex; flex-direction: column; }
+.svc-ov .ov-col { display: grid; grid-template-columns: 300px 1fr; gap: 28px; align-items: baseline; padding: 26px 0; border-top: 1px solid var(--linea); }
+.svc-ov .ov-col:last-child { border-bottom: 1px solid var(--linea); }
+.svc-ov .group-label { margin: 0; font: 800 26px/1.15 var(--fd); letter-spacing: -.02em; text-transform: none; color: var(--ink); }
+.svc-ov .ov-col:last-child .group-label { color: var(--rosso); }
+.svc-ov .chk { display: block; }
+.svc-ov .chk li { display: inline; padding: 0; font-size: 17px; line-height: 1.9; }
+.svc-ov .chk li::before { display: none; }
+.svc-ov .chk li:not(:last-child)::after { content: "  ·  "; white-space: pre; color: var(--rosso); }
+.svc-ov-foot { margin-top: clamp(28px, 3.4cqi, 44px); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3cqi, 48px); align-items: center; padding: clamp(20px, 2.6cqi, 32px); border: 1px solid var(--linea); border-radius: 24px; background: var(--crema); }
+.svc-ov-tech b { display: block; font: 800 19px/1.3 var(--fd); letter-spacing: -.01em; color: var(--ink); }
+.svc-ov-tech span { display: block; margin-top: 6px; color: var(--grigio); }
+.svc-ov-rel .group-label { margin-top: 0; }
+@container st (max-width: 980px) {
+  .svc-ov .ov-col, .svc-ov-foot { grid-template-columns: 1fr; }
+  .svc-ov .ov-col { gap: 10px; }
+  .svc-ov .group-label { font-size: 22px; }
+}

@@ -13,12 +13,14 @@ import { t } from '../lib/i18n.js';
  *  id, title (nome breve), url, scene, summary (testo della card),
  *  heroTitle ({…} = rosso), lead, problems, activities, tech, techNote?,
  *  benefits, ctaTitle, related (id di pagine), extraAction?
+ *  layout: 'overview' → pagina compatta: foto reale (o segnaposto) e tutti i contenuti in una sola panoramica
  */
 export const SERVICES = [
   {
     id: 'consulenza-ict',
     title: t('Consulenza ICT', 'ICT Consulting'),
     url: '/consulenza-ict/',
+    layout: 'overview',
     scene: SCENES.orbitTeam,
     summary: t('Analisi del contesto, roadmap tecnologiche e cyber security per scegliere le soluzioni giuste e proteggere dati e sistemi.', 'Context analysis, technology roadmaps and cyber security to choose the right solutions and protect data and systems.'),
     heroTitle: t('Consulenza ICT: la {tecnologia giusta} per i tuoi obiettivi.', 'ICT consulting: the {right technology} for your goals.'),
