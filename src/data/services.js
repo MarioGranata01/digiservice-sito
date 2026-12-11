@@ -139,7 +139,7 @@ export const SERVICES = [
       t('Team consapevoli e formati', 'Aware, well-trained teams'),
     ],
     ctaTitle: t('Vuoi sapere quanto sono protetti i tuoi sistemi?', 'Want to know how well protected your systems are?'),
-    related: ['consulenza-ict', 'cloud-solutions', 'devops', 'formazione-e-innovazione'],
+    related: ['consulenza-ict', 'cloud-solutions', 'devops', 'chi-siamo'],
   },
   {
     id: 'sviluppo-software',

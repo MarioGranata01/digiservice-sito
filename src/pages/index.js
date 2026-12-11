@@ -1,9 +1,6 @@
 /* Collega ogni id di rotta (data/routes.js) alla funzione che ne genera l'HTML. */
 import home from './home.js';
-import azienda from './azienda/azienda.js';
 import chiSiamo from './azienda/chi-siamo.js';
-import missionValori from './azienda/mission-e-valori.js';
-import formazione from './azienda/formazione-e-innovazione.js';
 import servizi from './servizi/servizi.js';
 import servizio from './servizi/servizio.js';
 import prodotti from './prodotti/prodotti.js';
@@ -23,10 +20,7 @@ import { SERVICE_IDS } from '../data/services.js';
 
 export const PAGES = {
   home,
-  azienda,
   'chi-siamo': chiSiamo,
-  'mission-e-valori': missionValori,
-  'formazione-e-innovazione': formazione,
   servizi,
   ...Object.fromEntries(SERVICE_IDS.map((id) => [id, servizio(id)])),
   prodotti,

@@ -27,6 +27,7 @@ export const VALUES_INTRO = t(
   'Four principles guide every project, every technical choice and every client relationship.',
 );
 
+/* «Il nostro approccio» (Capire, …): tolto da Chi siamo, tenuto qui per riusarlo in altre pagine (componente steps) */
 export const APPROACH = [
   { title: t('Capire', 'Understand'), text: t('Ascoltiamo chi userà la soluzione, analizziamo processi, sistemi esistenti ed esigenze e mettiamo a fuoco gli obiettivi.', 'We listen to the people who will use the solution, analyse processes, existing systems and needs, and bring the goals into focus.') },
   { title: t('Progettare', 'Design'), text: t("Definiamo architettura, tecnologie e roadmap sugli obiettivi di business, con tempi e priorità chiari fin dall'inizio.", 'We define the architecture, technologies and roadmap around business goals, with clear timelines and priorities from the start.') },
@@ -91,23 +92,15 @@ export const CLAUDE_PARTNER = {
   link: ['intelligenza-artificiale', t("Scopri l'area AI", 'Explore our AI practice')],
 };
 
-const CERT_COUNT = CERTIFICATIONS.reduce((n, g) => n + g.items.length, 0);
-
-/* Ex pagina «Formazione e innovazione», in breve. link: id pagina + etichetta · scroll: id nella pagina + etichetta */
+/* Ex pagina «Formazione e innovazione», in breve: solo formazione e community. link (facoltativo): id pagina + etichetta */
 export const TRAINING = [
   {
     title: t('La formazione del team', 'Team training'),
-    text: t(`Piani di formazione continua per profili junior e senior e ${CERT_COUNT} certificazioni ottenute su cloud, sviluppo, dati e qualità del software.`, `Continuous learning plans for junior and senior profiles, and ${CERT_COUNT} certifications earned in cloud, development, data and software quality.`),
-    scroll: ['certificazioni', t('Le certificazioni del team', "The team's certifications")],
+    text: t('Piani di formazione continua per profili junior e senior e certificazioni ottenute su cloud, sviluppo, dati e qualità del software.', 'Continuous learning plans for junior and senior profiles, and certifications earned in cloud, development, data and software quality.'),
   },
   {
-    title: t('Innovazione e ricerca', 'Innovation & research'),
-    text: t("Progetti di ricerca con università e imprese: in SiGENERA siamo capofila con l'Università della Calabria.", 'Research projects with universities and companies: in SiGENERA we lead a network with the Università della Calabria.'),
-    link: ['sigenera', t('Il progetto SiGENERA', 'The SiGENERA project')],
-  },
-  {
-    title: t('Community e università', 'Community & universities'),
-    text: t('Eventi come AWS Summit Milano e Come to Code, e collaborazioni per tesi universitarie.', 'Events such as AWS Summit Milano and Come to Code, and collaborations on university theses.'),
+    title: t('Community', 'Community'),
+    text: t('Siamo parte dell\'AWS User Group Calabria e partecipiamo a eventi tecnologici come AWS Summit Milano, AWS Community Day e Come to Code.', 'We are part of the AWS User Group Calabria and take part in tech events such as AWS Summit Milano, AWS Community Day and Come to Code.'),
     link: ['eventi', t('Tutti gli eventi', 'All events')],
   },
 ];

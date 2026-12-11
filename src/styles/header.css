@@ -14,6 +14,7 @@
 /* Voci principali, al centro */
 .nv { flex: 1; display: flex; justify-content: center; gap: clamp(14px, 2cqi, 30px); font: 600 14.5px var(--fd); align-items: center; }
 .nv-top { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; padding: 12px 0; position: relative; color: var(--ink); transition: color .2s; }
+button.nv-top { border: 0; background: none; font: inherit; cursor: pointer; }
 .nv-top::after { content: ""; position: absolute; left: 50%; right: 50%; bottom: 5px; height: 2px; border-radius: 2px; background: var(--rosso); transition: left .25s, right .25s; }
 .nv-top:hover, .has:hover > .nv-top { color: var(--rosso); }
 .nv-top:hover::after, .has:hover > .nv-top::after, .nv-top[aria-current=page]::after { left: 0; right: 0; }
@@ -65,7 +66,7 @@
   .nv { display: none; }
   .lang { margin-left: auto; }
   .burger { display: inline-flex; }
-  .hdr.open .nv { display: flex; flex-direction: column; align-items: stretch; gap: 2px; position: absolute; top: calc(100% + 1px); left: -20px; right: -20px; background: #fff; border-top: 1px solid var(--linea); padding: 12px 22px 18px; box-shadow: var(--sh); max-height: 75vh; overflow: auto; }
+  .hdr.open .nv { display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; gap: 2px; position: absolute; top: calc(100% + 1px); left: -20px; right: -20px; background: #fff; border-top: 1px solid var(--linea); padding: 12px 22px 18px; box-shadow: var(--sh); max-height: 75vh; overflow: auto; }
   .nv-top { width: 100%; justify-content: space-between; padding: 12px 0; font-size: 16px; }
   .nv-top::after { display: none; }
   .nv > .has + .has, .nv > .has + a, .nv > a + .has { border-top: 1px solid var(--linea); }
