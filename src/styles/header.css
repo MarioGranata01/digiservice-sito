@@ -20,14 +20,15 @@ button.nv-top { border: 0; background: none; font: inherit; cursor: pointer; }
 .nv-top:hover::after, .has:hover > .nv-top::after, .nv-top[aria-current=page]::after { left: 0; right: 0; }
 .nv-top[aria-current=page] { color: var(--rosso); }
 .chev { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s; }
-.has:hover .chev, .has:focus-within .chev { transform: rotate(180deg); }
+.has:hover .chev, .has:has(:focus-visible) .chev { transform: rotate(180deg); }
 
-/* Sottomenu: compare con una dissolvenza */
+/* Sottomenu: compare con una dissolvenza al passaggio del mouse (o da tastiera).
+   Con :focus-visible un clic del mouse non lo lascia aperto. */
 .has { position: relative; }
 .sub { position: absolute; top: calc(100% + 6px); left: 50%; min-width: 260px; background: #fff; border: 1px solid var(--linea); border-top: 3px solid var(--rosso); border-radius: 14px; box-shadow: 0 24px 50px -24px rgba(11, 18, 32, .35); padding: 8px; z-index: 50;
   opacity: 0; visibility: hidden; transform: translate(-50%, 8px); transition: opacity .2s, transform .2s, visibility 0s .2s; }
 .sub::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; } /* ponte: il menu non si chiude passando col mouse */
-.has:hover .sub, .has:focus-within .sub { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity .2s, transform .2s; }
+.has:hover .sub, .has:has(:focus-visible) .sub { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity .2s, transform .2s; }
 .sub--wide { display: grid; grid-template-columns: repeat(2, minmax(220px, 1fr)); min-width: 500px; }
 .sub a { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-radius: 9px; font: 600 14px var(--fd); color: var(--ant); }
 .sub a::after { content: "→"; color: var(--rosso); opacity: 0; transform: translateX(-4px); transition: opacity .2s, transform .2s; }
@@ -73,6 +74,12 @@ button.nv-top { border: 0; background: none; font: inherit; cursor: pointer; }
   .sub, .sub--wide { position: static; display: block; opacity: 1; visibility: visible; transform: none; border: 0; box-shadow: none; padding: 0 0 8px 10px; min-width: 0; background: transparent; }
   .sub::before { display: none; }
   .sub a { padding: 8px 10px; font-weight: 500; }
+  /* Menu a tendina: voci sempre visibili e ferme, nessuna animazione; ogni voce porta solo alla sua pagina */
+  .nv-top, .sub, .sub a, .sub a::after { transition: none; }
+  .has:hover .sub, .has:has(:focus-visible) .sub { transform: none; }
+  .nv .chev, .sub a::after { display: none; }
+  button.nv-top { cursor: default; font-size: 16px; }
+  .has:hover > button.nv-top:not([aria-current]) { color: var(--ink); }
 }
 @container st (max-width: 640px) {
   .logo img, .site-header.is-scrolled .logo img { height: 38px; }

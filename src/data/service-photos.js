@@ -18,6 +18,9 @@ const byId = (files, id) =>
 /* La foto vera ha la precedenza sull'illustrazione provvisoria */
 export const servicePhoto = (id) => byId(photos, id) ?? byId(drawings, id);
 
+/* Solo la foto vera (src/assets/servizi/<id>.jpg), senza illustrazione: usata nelle pagine «panoramica» */
+export const serviceRealPhoto = (id) => byId(photos, id);
+
 /* Soggetto consigliato per ogni foto: persone e lavoro reale, niente grafiche astratte */
 export const PHOTO_HINTS = {
   'consulenza-ict': t('Riunione con il cliente attorno a un tavolo', 'Client meeting around a table'),
