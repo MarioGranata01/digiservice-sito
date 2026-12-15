@@ -15,7 +15,7 @@ export const SLIDES = [
     label: t('Soluzioni innovative', 'Innovative solutions'),
     title: t('La tecnologia giusta per far {crescere} la tua azienda', 'The right technology to help your business {grow}'),
     text: t('Software, cloud e AI di alta qualità, su misura per te.', 'High-quality software, cloud and AI, tailored to you.'),
-    cta: { to: 'servizi', label: t('Scopri i servizi', 'Explore our services') },
+    cta: { to: 'consulenza-ict', label: t('Scopri i servizi', 'Explore our services') },
   },
   {
     label: t('Miglioramento continuo', 'Continuous improvement'),

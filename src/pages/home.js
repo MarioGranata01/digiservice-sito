@@ -2,7 +2,6 @@ import { t } from '../lib/i18n.js';
 import { slider } from '../components/slider.js';
 import { section } from '../components/sections.js';
 import { headRow } from '../components/text.js';
-import { link } from '../components/links.js';
 import { servicesGrid } from '../blocks/services.js';
 import { keyFigures } from '../blocks/figures.js';
 import { aboutIntro } from '../blocks/about.js';
@@ -27,8 +26,7 @@ export default () => [
       t('Competenze {integrate} per progettare, sviluppare e far evolvere le tue soluzioni digitali', '{Integrated} expertise to design, build and evolve your digital solutions'),
       `<p class="head-intro">${t("Sette aree specialistiche che lavorano come un'unica squadra. Ogni progetto riunisce le competenze che servono, con un solo interlocutore dall'analisi alla gestione.", 'Seven specialist areas working as one team. Every project brings together the skills it needs, with a single point of contact from analysis to operations.')}</p>`,
     )
-    + servicesGrid()
-    + `<div class="svc-more">${link('servizi', t('Scopri tutti i servizi', 'Explore all services'), 'primary')}</div>`),
+    + servicesGrid()),
 
   section({ cls: 'partners' },
     headRow(t('Progetti e prodotti', 'Projects and products'), t('Idee che diventano {soluzioni}', 'Ideas that become {solutions}'))

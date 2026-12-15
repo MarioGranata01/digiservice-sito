@@ -21,7 +21,7 @@ export const hero = (h) => `<section class="${cls('hero', !h.main && 'hero--page
 ${when(h.label, () => `<p class="lab rv">${h.label}</p>`)}
 <h1 class="${cls('h1', !h.main && 'sm')} rv">${accent(h.title)}</h1>
 <span class="dash rv"></span>
-<p class="lead rv">${h.lead}</p>
+${when(h.lead, () => `<p class="lead rv">${h.lead}</p>`)}
 ${actions(h.actions, 'rv')}
 ${when(h.proof, () => proof(h.proof))}
 </div>

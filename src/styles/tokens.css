@@ -13,6 +13,7 @@
   --grigio: #556070;
   --notte: #0E0F12;     /* quasi nero */
   --vino: #4C060B;      /* rosso scuro: base dei pannelli della home */
+  --carta: #FFFDF7;     /* bianco carta: schede del blog */
   --crema: #FBF6F5;     /* bianco caldo: sfondi alternati della home e footer */
   --grad-rosso: linear-gradient(135deg, #4C060B 0%, #730A12 55%, #940E17 100%); /* pannelli: apertura, SiGENERA, card finale */
   --corallo: #FF8A7E;   /* rosso chiaro caldo: accenti su fondo scuro */
@@ -27,6 +28,7 @@
   --fd: 'Montserrat', 'Segoe UI', system-ui, sans-serif;
   --fb: 'Inter', 'Segoe UI', system-ui, sans-serif;
   --fm: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --fs: Georgia, 'Times New Roman', serif; /* serif «da giornale», solo per le schede del blog */
 
   --barh: 52px; /* altezza della barra di anteprima (in basso), aggiornata da JS */
 }

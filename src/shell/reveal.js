@@ -9,7 +9,7 @@ import { $$ } from '../lib/html.js';
  */
 const TARGETS = [
   '.head-row', '.about-tx', '.about-values',
-  '.svc-grid .card', '.svc-more',
+  '.svc-grid .card',
   '.pt-main', '.pt-box', '.pt-prod',
   '.ft-cta', '.ft .g > div',
 ].join(',');

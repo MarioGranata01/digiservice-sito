@@ -1,49 +1,41 @@
 import { hero } from '../../components/hero.js';
-import { section, splitSection } from '../../components/sections.js';
-import { sectionHead, paragraphs, todo } from '../../components/text.js';
-import { card, grid } from '../../components/cards.js';
-import { outline, scrollLink } from '../../components/links.js';
-import { pageCta } from '../../blocks/cta.js';
-import { SCENES } from '../../data/scenes.js';
+import { section } from '../../components/sections.js';
+import { label, h2 } from '../../components/text.js';
+import { scrollLink } from '../../components/links.js';
+import { form, FIELDS } from '../../components/forms.js';
+import { POSITIONS, CAREER_AREAS } from '../../data/careers.js';
+import { each } from '../../lib/html.js';
 import { t } from '../../lib/i18n.js';
 
-/* Posizioni aperte: in WordPress arriveranno dal sistema offerte di lavoro. */
-const POSITIONS = [
-  t('Selezione candidatura femminile Data & AI Engineer', 'Data & AI Engineer – female candidate selection'),
-  t('Offerta di Collaborazione per Tesi Universitaria', 'University Thesis Collaboration Offer'),
-];
+/* Una sola pagina: posizioni aperte e, in fondo, la candidatura spontanea. */
 
-const positionCard = (title) => card({
-  meta: t('Posizione aperta', 'Open position'),
-  title,
-  text: t('Dettagli e candidatura dal sistema offerte di lavoro.', 'Details and application through the job listings system.'),
-  extra: scrollLink('top', t('Candidati', 'Apply'), 'small'),
-});
+const positionCard = (p) => `<article class="jb-card"><span class="jb-tag">${t('Posizione aperta', 'Open position')}</span>
+<h3>${p.title}</h3><p>${p.text}</p>${scrollLink('candidatura', t('Candidati', 'Apply'), 'arrow')}</article>`;
+
+const openApplication = () => `<div class="jb-apply">
+<div class="jb-apply-tx">${label(t('Candidatura spontanea', 'Open application'))}${h2(t('Non trovi la posizione giusta? {Raccontaci} chi sei.', "Can't find the right position? {Tell us} about yourself."))}
+<p>${t("Inviaci la tua candidatura: la leggiamo e ti ricontattiamo quando c'è un'opportunità adatta.", "Send us your application: we'll read it and get back to you when a suitable opportunity comes up.")}</p></div>
+${form({
+    id: 'candidatura-form',
+    submit: t('Invia la candidatura', 'Send application'),
+    fields: [
+      FIELDS.name,
+      FIELDS.email,
+      { type: 'select', name: 'area', label: t('Area di interesse', 'Area of interest'), options: CAREER_AREAS },
+      FIELDS.message,
+      { type: 'file', name: 'cv', label: t('Curriculum', 'CV') },
+      FIELDS.privacy,
+    ],
+  })}</div>`;
 
 export default () => [
   hero({
     label: t('Lavora con noi', 'Careers'),
-    title: t('Lavora con noi: costruisci il software {di domani}.', "Careers: build {tomorrow's} software."),
-    lead: t('Un team giovane e multiculturale che costruisce software, cloud e soluzioni di intelligenza artificiale.', 'A young, multicultural team building software, cloud and artificial intelligence solutions.'),
-    actions: [{ scroll: 'posizioni', label: t('Vedi le posizioni aperte', 'See open positions'), variant: 'primary' }, outline('candidatura-spontanea', t('Candidatura spontanea', 'Open application'))],
-    scene: SCENES.cubes,
+    title: t('Posizioni {aperte}.', 'Open {positions}.'),
+    lead: t('Un team giovane e multiculturale che costruisce software, cloud e soluzioni di intelligenza artificiale. Scopri le opportunità o inviaci una candidatura spontanea.', 'A young, multicultural team building software, cloud and artificial intelligence solutions. Explore our opportunities or send us an open application.'),
+    visual: false,
+    cls: 'hero--deco',
   }),
-  splitSection({
-    tight: true,
-    prose: true,
-    label: t('Il nostro modo di lavorare', 'How we work'),
-    title: t('Una cultura {di squadra}', 'A {team} culture'),
-    body: paragraphs([t("Siamo un gruppo giovane e multiculturale, con una cultura di tipo familiare: ci si confronta, ci si aiuta, si lavora in squadra. Prestiamo attenzione all'equilibrio tra lavoro e vita privata e al benessere delle persone. Lavoriamo su progetti di tecnologia e innovazione, dal software su misura all'intelligenza artificiale generativa.", 'We are a young, multicultural group with a family-like culture: we share ideas, help each other and work as a team. We care about work-life balance and the well-being of our people. We work on technology and innovation projects, from custom software to generative artificial intelligence.')]),
-    scene: SCENES.orbitTeam,
-  }),
-  splitSection({
-    alt: true,
-    reverse: true,
-    label: t('Crescere in Digiservice', 'Growing at Digiservice'),
-    title: t('Formazione {continua}', '{Continuous} training'),
-    body: paragraphs([`${t('La formazione è continua, sia per i profili junior sia per quelli senior, e sono previste convenzioni per le persone del team.', 'Training is continuous for both junior and senior profiles, and team members benefit from dedicated agreements.')} ${todo('[DA VERIFICARE: contenuto delle convenzioni e dei percorsi di formazione]')}`]),
-    scene: SCENES.neuralSmall,
-  }),
-  section({ id: 'posizioni' }, sectionHead(t('Posizioni aperte', 'Open positions'), t('Cerchiamo {persone} come te', 'We are looking for {people} like you'), t('Scopri le opportunità aperte e candidati.', 'Explore our open opportunities and apply.')) + grid(POSITIONS.map((p) => positionCard(p)), 2)),
-  pageCta({ title: t('Non trovi la posizione giusta?', "Can't find the right position?"), text: t('Raccontaci chi sei.', 'Tell us about yourself.'), label: t('Candidatura spontanea', 'Open application'), to: 'candidatura-spontanea', scene: SCENES.neural }),
+  section({ tight: true, cls: 'snug' }, `<div class="jb-grid">${each(POSITIONS, positionCard)}</div>`),
+  section({ alt: true, id: 'candidatura' }, openApplication()),
 ].join('');
