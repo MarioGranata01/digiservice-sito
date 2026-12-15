@@ -36,13 +36,37 @@ export const APPROACH = [
 ];
 
 /*
- * Certificazioni del team, raggruppate: group è la parte comune del nome,
- * items solo la parte che cambia. Senza group: nomi completi.
+ * Certificazioni del team (pannello rosso in Chi siamo).
+ * name: ente o gruppo; note: una riga di descrizione; items: elenco completo, visibile con «Vedi l'elenco completo».
+ * Loghi: CERT_LOGOS, mostrati in tessere bianche a sinistra, nell'ordine scritto qui. File in src/assets/azienda/certificazioni/.
+ * Fonti (da verificare le regole d'uso dei marchi prima del sito definitivo):
+ *   aws.png, microsoft.png  ritagli PROVVISORI da immagini caricate dal team: sostituire con i badge ufficiali
+ *   kubernetes-ckad.svg     CNCF, github.com/cncf/artwork (other/ckad/color) – uso secondo linuxfoundation.org/trademark-usage
+ *   spring.svg              spring.io/img/spring-2.svg – regole: spring.io/trademarks
+ *   databricks.svg          simbolo dalla pagina stampa databricks.com/company/newsroom/press-kit – regole: brand.databricks.com
+ *   istqb.png               ritaglio di istqb.org/wp-content/uploads/2024/10/istqb-ctfl-4-logo.jpg (Foundation Level)
  */
+const certLogos = import.meta.glob('../assets/azienda/certificazioni/*.{png,svg,webp}', { eager: true, import: 'default' });
+const certLogo = (name) => Object.entries(certLogos).find(([path]) => path.split('/').pop().startsWith(`${name}.`))?.[1];
+
+export const CERT_LOGOS = [
+  { name: 'AWS Certified', logo: certLogo('aws') },
+  { name: 'Microsoft Certified', logo: certLogo('microsoft') },
+  { name: 'Certified Kubernetes Application Developer', logo: certLogo('kubernetes-ckad') },
+  { name: 'Spring', logo: certLogo('spring') },
+  { name: 'Databricks', logo: certLogo('databricks') },
+  { name: 'ISTQB Certified Tester Foundation Level', logo: certLogo('istqb') },
+].filter((l) => l.logo);
+
 export const CERTIFICATIONS = [
-  { group: 'AWS Certified', items: ['Solutions Architect – Associate', 'Cloud Practitioner', 'Data Engineer – Associate'] },
   {
-    group: 'Microsoft',
+    name: 'Amazon Web Services',
+    note: t('Architettura, cloud e dati', 'Architecture, cloud and data'),
+    items: ['Solutions Architect – Associate', 'Cloud Practitioner', 'Data Engineer – Associate'],
+  },
+  {
+    name: 'Microsoft',
+    note: t('Sviluppo .NET e C#', '.NET and C# development'),
     items: [
       'Foundational C#',
       'MCPD – .NET Framework 2.0',
@@ -55,7 +79,8 @@ export const CERTIFICATIONS = [
     ],
   },
   {
-    group: t('Sviluppo, dati e qualità', 'Development, data and quality'),
+    name: 'Kubernetes, Spring, Databricks, ISTQB',
+    note: t('Sviluppo, dati e qualità del software', 'Development, data and software quality'),
     items: [
       'Certified Kubernetes Application Developer (CKAD)',
       'VMware Spring Professional',

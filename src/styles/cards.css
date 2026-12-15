@@ -52,15 +52,31 @@
 .val p { color: var(--grigio); font-size: 15.5px; }
 .num { font: 800 48px/1 var(--fd); color: transparent; -webkit-text-stroke: 1.5px var(--rosso); letter-spacing: -.04em; }
 
-/* Certificazioni del team (Chi siamo): una riga per gruppo, nome in rosso a sinistra e titoli separati da puntini */
-.certs { margin-top: clamp(32px, 4cqi, 48px); display: flex; flex-direction: column; gap: 8px; scroll-margin-top: 120px; }
-.certs-g { display: flex; flex-direction: column; }
-.certs-g > div { display: grid; grid-template-columns: 260px 1fr; gap: 24px; align-items: baseline; padding: 18px 0; border-top: 1px solid var(--linea); }
-.certs-g > div:last-child { border-bottom: 1px solid var(--linea); }
-.certs-g h3 { font: 800 17px/1.2 var(--fd); letter-spacing: -.01em; color: var(--rosso); }
-.certs .chips { display: block; }
-.certs .chips > span { display: inline; padding: 0; border: 0; border-radius: 0; background: none; font: 400 15px/1.8 var(--fb); color: var(--ant); }
-.certs .chips > span:not(:last-child)::after { content: "  ·  "; white-space: pre; color: var(--rosso); }
+/* Certificazioni del team (Chi siamo): pannello rosso; loghi in tessere bianche a sinistra,
+   una riga per gruppo con il numero a destra, elenco completo apribile */
+.certs { margin-top: clamp(32px, 4cqi, 48px); scroll-margin-top: 120px; background: var(--grad-rosso); color: #fff; border-radius: 28px; padding: clamp(32px, 4cqi, 52px); display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(32px, 4.5cqi, 64px); align-items: start; }
+.certs .lab { color: var(--corallo); }
+.certs .lab::before { background: var(--corallo); }
+.certs-l { display: flex; flex-direction: column; gap: 24px; }
+.certs-logos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.certs-logos figure { margin: 0; background: #fff; border-radius: 18px; height: 120px; padding: 18px; display: flex; align-items: center; justify-content: center; box-shadow: 0 24px 40px -28px rgba(0, 0, 0, .5); }
+.certs-logos img { display: block; max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; }
+.certs-row { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 18px 0; border-top: 1px solid rgba(255, 255, 255, .16); }
+.certs-row h3 { font: 700 19px/1.25 var(--fd); letter-spacing: -.01em; }
+.certs-row small { display: block; font: 400 13.5px/1.4 var(--fb); color: rgba(255, 255, 255, .68); margin-top: 3px; }
+.certs-row b { font: 800 34px/1 var(--fd); color: var(--corallo); }
+.certs-all { border-top: 1px solid rgba(255, 255, 255, .16); }
+.certs-all summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font: 600 14px var(--fb); color: #fff; opacity: .85; transition: opacity .2s; }
+.certs-all summary::-webkit-details-marker { display: none; }
+.certs-all summary::after { content: '↓'; margin-left: 8px; transition: transform .25s; }
+.certs-all[open] summary::after { transform: rotate(180deg); }
+.certs-all summary:hover { opacity: 1; }
+.certs-all .c, .certs-all[open] .o { display: none; }
+.certs-all[open] .c { display: inline; }
+.certs-list { display: flex; flex-direction: column; gap: 18px; padding: 10px 0 4px; }
+.certs-list p { font: 600 11px var(--fm); letter-spacing: .12em; text-transform: uppercase; color: var(--corallo); margin-bottom: 6px; }
+.certs-list ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 20px; font-size: 14px; line-height: 1.45; color: rgba(255, 255, 255, .88); }
+@media (prefers-reduced-motion: reduce) { .certs-all summary, .certs-all summary::after { transition: none; } }
 
 /* Piani tariffari */
 .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -76,9 +92,11 @@
   .split.rev > .vis { order: 0; }
   .plans { grid-template-columns: 1fr; }
   .vals { grid-template-columns: 1fr 1fr; }
-  .certs-g > div { grid-template-columns: 1fr; gap: 8px; }
+  .certs { grid-template-columns: 1fr; }
 }
 @container st (max-width: 640px) {
   .vals { grid-template-columns: 1fr; }
   .card--wide { flex-direction: column; }
+  .certs-logos figure { height: 96px; padding: 14px; }
+  .certs-list ul { grid-template-columns: 1fr; }
 }

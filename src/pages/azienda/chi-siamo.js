@@ -2,10 +2,9 @@ import { hero } from '../../components/hero.js';
 import { section, featureBanner } from '../../components/sections.js';
 import { sectionHead, label } from '../../components/text.js';
 import { box, grid } from '../../components/cards.js';
-import { chips } from '../../components/lists.js';
 import { primary, arrow, link } from '../../components/links.js';
 import { VALUES } from '../../data/values.js';
-import { ABOUT_PHOTO, ABOUT_PHOTO_HINT, ABOUT_INTRO, MISSION, VALUES_INTRO, TRAINING, CERTIFICATIONS, CLAUDE_PARTNER } from '../../data/about-page.js';
+import { ABOUT_PHOTO, ABOUT_PHOTO_HINT, ABOUT_INTRO, MISSION, VALUES_INTRO, TRAINING, CERTIFICATIONS, CERT_LOGOS, CLAUDE_PARTNER } from '../../data/about-page.js';
 import logo from '../../assets/logo.png';
 import { each, pad2 } from '../../lib/html.js';
 import { t } from '../../lib/i18n.js';
@@ -44,10 +43,20 @@ const claudePartner = () => {
   });
 };
 
-/* Pannello delle certificazioni: un gruppo per colonna, nomi come etichette */
+/* Certificazioni: pannello rosso; a sinistra i loghi in tessere bianche, a destra una riga per gruppo con il numero.
+   L'elenco completo si apre con «Vedi l'elenco completo». */
 const certifications = () => `<div class="certs" id="certificazioni">
+<div class="certs-l">
 ${label(t('Le certificazioni del team', "The team's certifications"))}
-<div class="certs-g">${each(CERTIFICATIONS, ({ group, items }) => `<div><h3>${group}</h3>${chips(items)}</div>`)}</div>
+<div class="certs-logos">${each(CERT_LOGOS, ({ name, logo }) => `<figure><img src="${logo}" alt="${name}"></figure>`)}</div>
+</div>
+<div class="certs-r">
+${each(CERTIFICATIONS, ({ name, note, items }) => `<div class="certs-row"><h3>${name}<small>${note}</small></h3><b>${items.length}</b></div>`)}
+<details class="certs-all">
+<summary><span class="o">${t("Vedi l'elenco completo", 'See the full list')}</span><span class="c">${t("Nascondi l'elenco", 'Hide the list')}</span></summary>
+<div class="certs-list">${each(CERTIFICATIONS, ({ name, items }) => `<div><p>${name}</p><ul>${each(items, (i) => `<li>${i}</li>`)}</ul></div>`)}</div>
+</details>
+</div>
 </div>`;
 
 export default () => [
