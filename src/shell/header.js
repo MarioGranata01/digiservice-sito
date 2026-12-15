@@ -8,7 +8,6 @@ const MENU = ['home', 'azienda', 'servizi', 'prodotti', 'progetti', 'news-eventi
 
 /* Etichette diverse dal titolo della pagina, solo dentro i sottomenu */
 const SUB_LABELS = {
-  'lavora-con-noi': t('Cultura e posizioni aperte', 'Culture and open positions'),
   'timesheet-connect-cloud': 'TimeSheet Connect',
 };
 

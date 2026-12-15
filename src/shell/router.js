@@ -2,6 +2,7 @@ import { PAGES } from '../pages/index.js';
 import { getRoute } from '../data/routes.js';
 import { mountScenes } from '../engine/mount.js';
 import { mountSliders } from '../components/slider.js';
+import { mountCarousels } from '../components/carousel.js';
 import { initReveal } from './reveal.js';
 import { initSpotlight } from './spotlight.js';
 import { $, $$ } from '../lib/html.js';
@@ -13,6 +14,9 @@ import { renderFooter } from './footer.js';
  * lingua, menu e barra di anteprima, avvia scene 3D e caroselli.
  * Gli eventi delle pagine sono gestiti una sola volta per delega.
  */
+/* Sezioni in cui il footer non mostra la fascia rossa «Hai un progetto in mente?» (scelta del committente) */
+const NO_FOOTER_CTA = ['progetti', 'news-eventi', 'lavora-con-noi'];
+
 export function initRouter({ outlet, header, footer, previewBar }) {
   let shellLang = null;
 
@@ -35,12 +39,14 @@ export function initRouter({ outlet, header, footer, previewBar }) {
     outlet.innerHTML = PAGES[id]();
     document.title = id === 'home' ? 'Digiservice' : `${route.title} · Digiservice`;
     header.setCurrent(route.section);
+    footer.classList.toggle('no-cta', NO_FOOTER_CTA.includes(route.section));
     header.setPage(id);
     header.close();
     previewBar.setUrl(getLang() === 'en' ? route.urlEn : route.url);
     scrollTo(0, 0);
     mountScenes(outlet);
     mountSliders(outlet);
+    mountCarousels(outlet);
     initReveal(outlet);
     initSpotlight(outlet);
   };

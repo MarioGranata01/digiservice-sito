@@ -63,7 +63,7 @@ export default () => [
   hero({
     title: t('Consulenza ICT {a Rende}, dal 2022.', 'ICT consulting {in Rende}, since 2022.'),
     lead: ABOUT_INTRO,
-    actions: [primary('servizi', t('I nostri servizi', 'Our services'))],
+    actions: [primary('consulenza-ict', t('I nostri servizi', 'Our services'))],
     visual: photo(),
   }),
 
