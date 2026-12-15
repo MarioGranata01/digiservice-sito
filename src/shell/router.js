@@ -15,7 +15,7 @@ import { renderFooter } from './footer.js';
  * Gli eventi delle pagine sono gestiti una sola volta per delega.
  */
 /* Sezioni in cui il footer non mostra la fascia rossa «Hai un progetto in mente?» (scelta del committente) */
-const NO_FOOTER_CTA = ['progetti', 'news-eventi', 'lavora-con-noi'];
+const NO_FOOTER_CTA = ['progetti', 'news-eventi', 'lavora-con-noi', 'contatti'];
 
 export function initRouter({ outlet, header, footer, previewBar }) {
   let shellLang = null;

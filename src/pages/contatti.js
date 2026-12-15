@@ -1,36 +1,35 @@
 import { hero } from '../components/hero.js';
 import { section } from '../components/sections.js';
-import { todo } from '../components/text.js';
-import { infoList } from '../components/lists.js';
-import { form, sceneFrame, FIELDS } from '../components/forms.js';
-import { SCENES } from '../data/scenes.js';
+import { label, h2 } from '../components/text.js';
+import { form, FIELDS } from '../components/forms.js';
+import { socialLinks } from '../components/social.js';
+import { CONTACT_PAGE as P, REQUEST_TYPES } from '../data/contacts.js';
 import { COMPANY, addressHtml, legalIds } from '../data/company.js';
+import { each } from '../lib/html.js';
 import { t } from '../lib/i18n.js';
 
-const REQUEST_TYPES = [
-  t('Richiesta di consulenza', 'Consulting request'),
-  t('Informazioni su un servizio', 'Information about a service'),
-  t('Demo di TimeSheet Connect Cloud', 'TimeSheet Connect Cloud demo'),
-  t('Collaborazione su progetti di ricerca', 'Research project collaboration'),
-  t('Altro', 'Other'),
-];
+/* Icone dei riferimenti (tratto rosso, stile del footer) */
+const ICON = {
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/>',
+  pin: '<path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/>',
+  phone: '<path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/>',
+  share: '<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/>',
+};
 
-export default () => [
-  hero({
-    label: t('Contatti', 'Contact'),
-    title: t('Parliamo del tuo {progetto}.', "Let's talk about your {project}."),
-    lead: t("Hai un'esigenza da risolvere, un processo da digitalizzare o un'idea da trasformare in software? Raccontacela: ti rispondiamo con un primo percorso concreto e senza impegno.", 'Do you have a need to address, a process to digitise or an idea to turn into software? Tell us about it: we will get back to you with a concrete first plan, with no obligation.'),
-    scene: SCENES.cloud,
-  }),
-  section({ tight: true, inner: 'ct' }, `<div class="tx"><p class="lab">${t('Riferimenti', 'Contact details')}</p>${infoList([
-    [t('Società', 'Company'), `${COMPANY.legalName}<br>${legalIds()}`],
-    [t('Sede', 'Office'), addressHtml()],
-    ['Email', COMPANY.email],
-    [t('Sito web', 'Website'), COMPANY.website],
-    [t('Telefono', 'Phone'), todo('[DA VERIFICARE]')],
-    ['Social', `${COMPANY.social.map((n) => `<a href="${COMPANY.socialUrls[n]}" target="_blank" rel="noopener">${n}</a>`).join(' · ')}<br>${COMPANY.socialHandle}`],
-  ])}</div>`
-  + sceneFrame(SCENES.cloudWide, form({
+const row = ([icon, lab, value]) => `<div class="ctc-row"><span class="ctc-ic"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[icon]}</svg></span>
+<div><p class="ctc-lab">${lab}</p><div class="ctc-val">${value}</div></div></div>`;
+
+const info = () => `<div class="ctc-info">${label(P.infoLabel)}
+${each([
+    ['mail', 'Email', `<a href="mailto:${COMPANY.email}">${COMPANY.email}</a>`],
+    ['pin', t('Sede', 'Office'), addressHtml()],
+    ['phone', t('Telefono', 'Phone'), `<a href="tel:${COMPANY.phoneLink}">${COMPANY.phone}</a>`],
+    ['share', t('Seguici', 'Follow us'), socialLinks(COMPANY.social.map((n) => [n, COMPANY.socialUrls[n]]), 'ft-social')],
+  ], row)}
+<p class="ctc-legal">${COMPANY.legalName} · ${legalIds()}</p></div>`;
+
+const contactForm = () => `<div class="ctc-form">${label(P.formLabel)}${h2(P.formTitle)}
+${form({
     id: 'contatti',
     submit: t('Invia la richiesta', 'Send request'),
     fields: [
@@ -41,5 +40,9 @@ export default () => [
       FIELDS.message,
       FIELDS.privacy,
     ],
-  }))),
+  })}</div>`;
+
+export default () => [
+  hero({ label: P.label, title: P.title, lead: P.lead, visual: false, cls: 'hero--deco' }),
+  section({ tight: true, cls: 'snug', inner: 'ctc' }, info() + contactForm()),
 ].join('');
