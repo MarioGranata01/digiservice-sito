@@ -18,8 +18,12 @@ const byId = (files, id) =>
 /* La foto vera ha la precedenza sull'illustrazione provvisoria */
 export const servicePhoto = (id) => byId(photos, id) ?? byId(drawings, id);
 
-/* Solo la foto vera (src/assets/servizi/<id>.jpg), senza illustrazione: usata nelle pagine «panoramica» */
+/* Solo la foto vera (src/assets/servizi/<id>.jpg), senza illustrazione */
 export const serviceRealPhoto = (id) => byId(photos, id);
+
+/* Immagine in apertura delle pagine «panoramica»: la foto vera se c'è, altrimenti l'illustrazione
+   dedicata alla pagina (illustrazioni/<id>-pagina.svg). Senza nessuna delle due compare il segnaposto. */
+export const serviceHeroImage = (id) => byId(photos, id) ?? byId(drawings, `${id}-pagina`);
 
 /* Soggetto consigliato per ogni foto: persone e lavoro reale, niente grafiche astratte */
 export const PHOTO_HINTS = {

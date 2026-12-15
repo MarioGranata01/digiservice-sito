@@ -11,6 +11,8 @@
 .hero-visual canvas { position: absolute; inset: 0; }
 
 /* Pagine interne: hero più basso, scena in un riquadro */
+.hero--solo .in { grid-template-columns: 1fr; }
+.hero--solo .tx, .hero--solo .lead { max-width: none; }
 .hero--page { padding: clamp(28px, 4cqi, 64px) 0 clamp(28px, 4cqi, 56px); }
 .hero--page .hero-visual { aspect-ratio: 5/4; margin-right: 0; border-radius: 32px; border: 1px solid var(--linea); background: var(--scene-bg); overflow: hidden; }
 .hero-visual > .fw--fill { height: 100%; }
