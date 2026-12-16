@@ -1,6 +1,8 @@
 import { t } from '../lib/i18n.js';
-import { extLink } from '../components/links.js';
-import { each } from '../lib/html.js';
+import { extLink, link } from '../components/links.js';
+import { label } from '../components/text.js';
+import { photoStrip } from '../components/carousel.js';
+import { each, accent, when } from '../lib/html.js';
 
 /*
  * Blocchi di News ed eventi (dati in data/news.js). Nessuna immagine: schede di solo testo,
@@ -18,13 +20,12 @@ export const articleCard = (a) => `<article class="nw-card">
 /** Griglia di schede articolo. */
 export const articleGrid = (articles) => `<div class="nw-grid">${each(articles, articleCard)}</div>`;
 
-const PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>';
+/**
+ * Eventi per gruppi: tre riquadri di testo sfalsati in altezza (il centrale in vinaccia).
+ * groups: [{ label, title, text, link? }]
+ */
+export const eventGroups = (groups) => `<div class="evg">${each(groups, (g) => `<article>
+${label(g.label)}<h3>${accent(g.title)}</h3><p>${g.text}</p>${when(g.link, (l) => link(l.to, l.label, 'arrow'))}</article>`)}</div>`;
 
-/** Scheda di un evento, come un biglietto: matrice con mese e anno, linea tratteggiata, dettagli. */
-export const eventCard = (e) => `<article class="nw-ev">
-<div class="nw-ev-stub">${e.month ? `<span>${e.month}</span>` : ''}<b>${e.year}</b></div>
-<div class="nw-ev-body"><h3>${e.title}</h3>${e.place ? `<span class="nw-ev-place">${PIN}${e.place}</span>` : ''}<p>${e.text}</p></div></article>`;
-
-export const eventList = (events) => `<div class="nw-evs">${each(events, eventCard)}</div>`;
-
-
+/** Foto degli eventi: tutte insieme in un carosello a nastro (components/carousel.js). photos: [{ src, alt }] */
+export const eventPhotos = (photos) => photoStrip(photos, t('Foto dagli eventi', 'Photos from our events'));

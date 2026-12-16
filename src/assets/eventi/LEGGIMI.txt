@@ -1,0 +1,8 @@
+Foto della pagina Eventi.
+
+Tutte le foto vanno direttamente in questa cartella (niente sottocartelle):
+Formati accettati: .jpg .jpeg .png .webp
+Consigliate: larghe circa 900 px, orizzontali o verticali (si vedono intere), compresse (circa 150-250 KB l'una),
+perche' la build le include nel file unico dist/index.html.
+Sono mostrate in ordine di nome file (es. 01-summit-milano.jpg, 02-community-day.jpg).
+Il nome leggibile dell'evento (per il testo alternativo) si aggiunge in src/data/news.js, EVENT_NAMES.
