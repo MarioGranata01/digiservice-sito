@@ -105,6 +105,7 @@
 .slider-dots button { background: none; border: 0; cursor: pointer; padding: 12px 3px; }
 .slider-bar { display: block; width: 40px; height: 2px; background: rgba(255, 255, 255, .2); overflow: hidden; }
 .slider-dots button:hover .slider-bar { background: rgba(255, 255, 255, .4); }
+.slider-dots .is-active .slider-bar { background: rgba(255, 255, 255, .55); } /* il trattino della slide corrente è sempre colorato, anche con il carosello in pausa (mouse sopra) */
 .slider-bar i { display: block; height: 100%; width: 100%; background: #fff; transform: scaleX(0); transform-origin: left; }
 .slider-dots .is-active .slider-bar i { animation: slide-prog var(--slide-time) linear forwards; }
 .slider.is-paused .slider-bar i, .slider.is-paused .slider-glow, .slider.is-paused .slider-orbit i { animation-play-state: paused; }

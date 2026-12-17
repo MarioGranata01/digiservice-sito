@@ -30,7 +30,7 @@ const trlAndS3 = () => `<div class="sg-trl">
 /* Il ruolo di Digiservice: pannello rosso con intestazione su due colonne, tre punti in riga e nota finale */
 const role = () => `<div class="sg-role">
 <div class="sg-role-head"><div>${label(t('Il ruolo di Digiservice', "Digiservice's role"))}${h2(SG_ROLE.title)}</div>
-<div><p>${SG_ROLE.text}</p>${link('timesheet-connect-cloud', t('Scopri TimeSheet Connect Cloud', 'Discover TimeSheet Connect Cloud'), 'arrow')}</div></div>
+<div><p>${SG_ROLE.text}</p>${link('timesheet-connect', t('Scopri TimeSheet Connect', 'Discover TimeSheet Connect'), 'arrow')}</div></div>
 <div class="sg-role-pts">${SG_ROLE.points.map(({ title, text }, i) => `<div><span>${String(i + 1).padStart(2, '0')}</span><h3>${title}</h3><p>${text}</p></div>`).join('')}</div>
 <p class="sg-role-note">${SG_ROLE.note}</p></div>`;
 

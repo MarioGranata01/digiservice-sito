@@ -4,14 +4,14 @@ import planner from '../assets/prodotti/timesheet/planner-giornaliero.png';
 import commesse from '../assets/prodotti/timesheet/gestione-commesse.png';
 
 /*
- * Contenuti della pagina TimeSheet Connect Cloud.
+ * Contenuti della pagina TimeSheet Connect.
  * Fonte di testi e immagini: il sito ufficiale del prodotto, gestione-dipendenti.it (home, Piani, FAQ),
  * ripresi e riordinati. Immagini in src/assets/prodotti/timesheet/ (screenshot dal sito ufficiale).
  * La prova gratuita non viene proposta: le azioni sono «Richiedi una demo» e «Sito ufficiale».
  */
 
 export const TS_HERO = {
-  title: t("TimeSheet Connect Cloud: {presenze} e personale in un'unica piattaforma.", 'TimeSheet Connect Cloud: {attendance} and staff in a single platform.'),
+  title: t("TimeSheet Connect: {presenze} e personale in un'unica piattaforma.", 'TimeSheet Connect: {attendance} and staff in a single platform.'),
   lead: t(
     "Il software per la gestione dei dipendenti che riunisce timbrature, ore sulle commesse, ferie e permessi, turni, note spese e documenti. Niente più fogli di calcolo ed e-mail: i dati sono allineati e pronti per le paghe, e per i cantieri ci sono badge digitali e controllo degli accessi.",
     'Employee management software that brings together clock-ins, hours on jobs, holidays and leave, shifts, expense claims and documents. No more spreadsheets and e-mails: data stays aligned and ready for payroll, and construction sites get digital badges and access control.',

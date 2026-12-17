@@ -8,7 +8,7 @@ const MENU = ['home', 'azienda', 'servizi', 'prodotti', 'progetti', 'news-eventi
 
 /* Etichette diverse dal titolo della pagina, solo dentro i sottomenu */
 const SUB_LABELS = {
-  'timesheet-connect-cloud': 'TimeSheet Connect',
+  'timesheet-connect': 'TimeSheet Connect',
 };
 
 /* Le pagine "hub" non si ripetono nel proprio sottomenu, salvo quelle con un'etichetta dedicata */

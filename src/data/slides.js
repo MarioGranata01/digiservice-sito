@@ -27,7 +27,7 @@ export const SLIDES = [
     label: 'TimeSheet Connect',
     title: t('Presenze e dipendenti, {sotto controllo}', 'Attendance and staff, {under control}'),
     text: t('In cloud, da computer, tablet e smartphone.', 'In the cloud, from computer, tablet and smartphone.'),
-    cta: { to: 'timesheet-connect-cloud', label: t('Scopri il prodotto', 'Discover the product') },
+    cta: { to: 'timesheet-connect', label: t('Scopri il prodotto', 'Discover the product') },
   },
   {
     // Testo ripreso dall'annuncio ufficiale. Logo/badge Claude solo con i materiali del portale partner.

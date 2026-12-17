@@ -43,12 +43,15 @@ const claudePartner = () => {
   });
 };
 
+/* Loghi in un nastro che scorre lento; la seconda serie (copia, nascosta ai lettori di schermo) chiude il giro senza salti */
+const logoTiles = (copy) => each(CERT_LOGOS, ({ name, logo }) => `<figure${copy ? ' aria-hidden="true"' : ''}><img src="${logo}" alt="${copy ? '' : name}"></figure>`);
+
 /* Certificazioni: pannello rosso; a sinistra i loghi in tessere bianche, a destra una riga per gruppo con il numero.
    L'elenco completo si apre con «Vedi l'elenco completo». */
 const certifications = () => `<div class="certs" id="certificazioni">
 <div class="certs-l">
 ${label(t('Le certificazioni del team', "The team's certifications"))}
-<div class="certs-logos">${each(CERT_LOGOS, ({ name, logo }) => `<figure><img src="${logo}" alt="${name}"></figure>`)}</div>
+<div class="certs-logos" role="group" aria-label="${t('Loghi delle certificazioni', 'Certification logos')}"><div class="certs-track">${logoTiles(false)}${logoTiles(true)}</div></div>
 </div>
 <div class="certs-r">
 ${each(CERTIFICATIONS, ({ name, note, items }) => `<div class="certs-row"><h3>${name}<small>${note}</small></h3><b>${items.length}</b></div>`)}

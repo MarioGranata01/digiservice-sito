@@ -2,7 +2,7 @@
 /* Fissata in basso, così la pagina si vede come sarà davvero */
 .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 100; background: rgba(255, 255, 255, .94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--linea); box-shadow: 0 -10px 30px -20px rgba(11, 18, 32, .3); padding-bottom: env(safe-area-inset-bottom, 0px); }
 body { padding-bottom: var(--barh); }
-.bar .in { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
+.bar .in { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
 .bar b { font: 600 11px var(--fm); letter-spacing: .12em; text-transform: uppercase; color: var(--grigio); }
 .bar .rt { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .bar .urlp { font: 500 11px var(--fm); color: var(--rosso-h); background: var(--rosso-t); padding: 5px 10px; border-radius: 999px; }

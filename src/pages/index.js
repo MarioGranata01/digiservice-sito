@@ -2,7 +2,7 @@
 import home from './home.js';
 import chiSiamo from './azienda/chi-siamo.js';
 import servizio from './servizi/servizio.js';
-import timesheet from './prodotti/timesheet-connect-cloud.js';
+import timesheet from './prodotti/timesheet-connect.js';
 import scadenzario from './prodotti/scadenzario.js';
 import archiviart from './prodotti/archiviart.js';
 import sigenera from './progetti/sigenera.js';
@@ -17,7 +17,7 @@ export const PAGES = {
   home,
   'chi-siamo': chiSiamo,
   ...Object.fromEntries(SERVICE_IDS.map((id) => [id, servizio(id)])),
-  'timesheet-connect-cloud': timesheet,
+  'timesheet-connect': timesheet,
   scadenzario,
   archiviart,
   sigenera,

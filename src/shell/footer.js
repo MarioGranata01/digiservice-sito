@@ -10,7 +10,7 @@ import logo from '../assets/logo.png';
 const COLUMNS = [
   { title: t('Servizi', 'Services'), pages: SERVICE_IDS },
   { title: t('Azienda', 'Company'), pages: ['chi-siamo', 'posizioni-aperte'] },
-  { title: t('Prodotti e progetti', 'Products and projects'), pages: ['timesheet-connect-cloud', 'archiviart', 'scadenzario', 'sigenera'] },
+  { title: t('Prodotti e progetti', 'Products and projects'), pages: ['timesheet-connect', 'archiviart', 'scadenzario', 'sigenera'] },
 ];
 
 const column = (c) => `<div><h4>${c.title}</h4><ul>${each(c.pages, (id) => `<li>${link(id, pageTitle(id))}</li>`)}</ul></div>`;

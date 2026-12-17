@@ -10,8 +10,8 @@ const proof = (items) => `<div class="hero-proof rv">${each(items, ([v, t]) => `
 
 /**
  * Apertura di pagina.
- * { label, title, lead, actions, scene, visual, tags, proof, main }
- * label (la piccola etichetta sopra il titolo) è facoltativa.
+ * { label, title, lead, more, actions, scene, visual, tags, proof, main }
+ * label (la piccola etichetta sopra il titolo) è facoltativa. more: secondo paragrafo, più piccolo, sotto il lead.
  * main: true per la home (titolo grande, scena senza cornice).
  * visual: false per un'apertura di solo testo, senza immagine né scena.
  * cls: classi extra della sezione (es. 'hero--deco': bagliore e puntini a destra).
@@ -22,6 +22,7 @@ ${when(h.label, () => `<p class="lab rv">${h.label}</p>`)}
 <h1 class="${cls('h1', !h.main && 'sm')} rv">${accent(h.title)}</h1>
 <span class="dash rv"></span>
 ${when(h.lead, () => `<p class="lead rv">${h.lead}</p>`)}
+${when(h.more, () => `<p class="lead lead--more rv">${accent(h.more)}</p>`)}
 ${actions(h.actions, 'rv')}
 ${when(h.proof, () => proof(h.proof))}
 </div>

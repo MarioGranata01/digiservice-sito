@@ -7,3 +7,6 @@ dist/
 Thumbs.db
 .vscode/
 .idea/
+
+# Screenshot originali dello Scadenzario con dati reali: non pubblicare
+src/assets/prodotti/scadenzario/_originali/
