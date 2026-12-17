@@ -45,92 +45,69 @@ export const ARTICLES = [
 ];
 
 /*
- * Eventi a cui Digiservice ha partecipato, dal più recente.
- * Fonti: pagina Eventi del sito attuale, post LinkedIn di Digiservice e articoli di stampa locale (dicembre 2026).
+ * Eventi, raccontati per gruppi invece che uno per uno (dal più vicino al cuore del nostro lavoro).
+ * Fonti: pagina Eventi del sito attuale, post LinkedIn, foto e indicazioni di Digiservice (dicembre 2026).
  */
-export const EVENTS = [
+
+export const EVENT_GROUPS = [
   {
-    month: t('Novembre', 'November'),
-    year: '2026',
-    title: 'Agents & Dragons: Once Upon Agentic AI',
-    place: 'Talent Garden Cosenza',
+    id: 'aws',
+    label: t('La community AWS', 'The AWS community'),
+    title: t('Di casa nella {community AWS}', 'At home in the {AWS community}'),
     text: t(
-      "Workshop pratico dell'AWS User Group Calabria sugli agenti di intelligenza artificiale: dal primo agente con Strands Agents e Amazon Bedrock fino a MCP e A2A, costruendo passo dopo passo un Game Master di Dungeons & Dragons.",
-      'A hands-on AWS User Group Calabria workshop on AI agents: from a first agent built with Strands Agents and Amazon Bedrock to MCP and A2A, creating a Dungeons & Dragons Game Master step by step.',
+      "Da diversi anni seguiamo da vicino il mondo Amazon Web Services: partecipiamo ai meetup e ai workshop dell'AWS User Group Calabria, agli AWS Community Day e agli AWS Summit. Occasioni per restare aggiornati su cloud e intelligenza artificiale e per confrontarci con chi usa le stesse tecnologie ogni giorno.",
+      'For several years we have followed the Amazon Web Services world closely, attending AWS User Group Calabria meetups and workshops, AWS Community Days and AWS Summits. They are chances to stay up to date on cloud and artificial intelligence, and to exchange ideas with people who use the same technologies every day.',
     ),
   },
   {
-    month: t('Novembre', 'November'),
-    year: '2026',
-    title: 'Italian Agile Days 2026',
-    place: t('Università della Calabria', 'University of Calabria'),
+    id: 'community',
+    label: t('Sviluppo e community tech', 'Development and tech community'),
+    title: t('Dove si {scrive codice} insieme', 'Where we {write code} together'),
     text: t(
-      "L'appuntamento di riferimento per la community Agile in Italia: una giornata di incontri e confronto con professionisti e aziende del mondo tecnologico.",
-      'The leading event for the Agile community in Italy: a day of talks and exchanges with professionals and companies from the tech world.',
+      "Andiamo dove si parla di sviluppo, cloud e metodi di lavoro: da Come to Code, il grande raduno degli sviluppatori del Sud Italia, all'Incontro DevOps Italia di Bologna, dai ServerlessDays di Roma alla Global Game Jam di Cosenza. Spesso con un nostro stand, sempre per formarci, conoscere i professionisti del settore e condividere idee ed esperienze.",
+      'We go wherever people talk about development, cloud and ways of working: from Come to Code, the big gathering of developers in Southern Italy, to Incontro DevOps Italia in Bologna, from ServerlessDays in Rome to the Global Game Jam in Cosenza. Often with our own stand, and always to learn, meet professionals in the field and share ideas and experiences.',
     ),
   },
   {
-    month: t('Ottobre', 'October'),
-    year: '2026',
-    title: 'Evoluzione formativa nel panorama calabrese',
-    place: 'IIS Castrolibero',
+    id: 'territorio',
+    label: t('Formazione e territorio', 'Education and the region'),
+    title: t('Accanto a chi {forma il futuro}', 'Alongside those who {shape the future}'),
     text: t(
-      'Evento della Fondazione ITS Cadmo Academy su intelligenza artificiale e formazione, dedicato ai progetti di ricerca e sviluppo del territorio: abbiamo presentato SiGENERA.',
-      'An ITS Cadmo Academy Foundation event on artificial intelligence and training, focused on research and development projects in the region: we presented SiGENERA.',
-    ),
-  },
-  {
-    month: t('Novembre', 'November'),
-    year: '2025',
-    title: 'AI in Azione',
-    place: t('University Club, Università della Calabria', 'University Club, University of Calabria'),
-    text: t(
-      "Convegno promosso da ITS Cadmo Academy ICT e Unindustria Calabria sull'impatto dell'intelligenza artificiale nei settori produttivi: con ID Technology e Tecnoinnovis abbiamo presentato SiGENERA.",
-      'A conference promoted by ITS Cadmo Academy ICT and Unindustria Calabria on the impact of artificial intelligence across industries: together with ID Technology and Tecnoinnovis, we presented SiGENERA.',
-    ),
-  },
-  {
-    month: t('Gennaio', 'January'),
-    year: '2024',
-    title: 'AWS re:Cap 2024',
-    place: 'Talent Garden Cosenza',
-    text: t(
-      "Meetup dell'AWS User Group Calabria dedicato alle novità su servizi e tecnologie cloud presentate ad AWS re:Invent a Las Vegas.",
-      'An AWS User Group Calabria meetup on the new cloud services and technologies announced at AWS re:Invent in Las Vegas.',
-    ),
-  },
-  {
-    month: t('Dicembre', 'December'),
-    year: '2023',
-    title: 'Information Technology 4.0',
-    text: t(
-      "Incontro su innovazione tecnologica e inserimento nel mondo del lavoro, tra studenti, Ordine degli Ingegneri di Cosenza e aziende informatiche calabresi: hanno partecipato il nostro fondatore e un nostro sviluppatore.",
-      'A meeting on technological innovation and entering the world of work, bringing together students, the Cosenza Order of Engineers and Calabrian IT companies: our founder and one of our developers took part.',
-    ),
-  },
-  {
-    year: '2023',
-    title: 'AWS Summit Milano 2023',
-    place: t('Milano', 'Milan'),
-    text: t(
-      "Con i ragazzi dell'AWS User Group Calabria abbiamo partecipato al principale evento annuale sui servizi cloud di Amazon Web Services: sessioni su intelligenza artificiale e machine learning, modernizzazione delle applicazioni, ottimizzazione dei costi, sostenibilità e trasformazione digitale.",
-      'Together with the AWS User Group Calabria, we attended the main annual event on Amazon Web Services cloud services: sessions on artificial intelligence and machine learning, application modernisation, cost optimisation, sustainability and digital transformation.',
-    ),
-  },
-  {
-    year: '2023',
-    title: 'Come to Code 2023',
-    text: t(
-      "Il più importante evento del Sud Italia per gli appassionati di hi-tech: un'occasione per formarci, conoscere i migliori professionisti del settore e condividere idee ed esperienze con la community.",
-      'The leading event in Southern Italy for tech enthusiasts: a chance to learn, meet top professionals in the field and share ideas and experiences with the community.',
+      "Portiamo la nostra esperienza dove si formano i professionisti di domani: al Data Hackathon del master in Artificial Intelligence & Data Science dell'Università della Calabria, tra i banchi di scuola con Mind the Gap, e nei convegni di ITS Cadmo Academy e Unindustria Calabria, dove abbiamo presentato SiGENERA.",
+      "We bring our experience to the places where tomorrow's professionals are trained: the Data Hackathon of the University of Calabria's master's programme in Artificial Intelligence & Data Science, school classrooms with Mind the Gap, and the ITS Cadmo Academy and Unindustria Calabria conferences where we presented SiGENERA.",
     ),
   },
 ];
 
 /*
- * Foto degli eventi (carosello in alto a destra nella pagina Eventi).
- * Basta copiare le foto in src/assets/eventi/ (jpg, png o webp, circa 200 KB l'una): vengono prese in automatico,
- * in ordine di nome file (es. 01-agile-days.jpg, 02-aws-summit.jpg). Finché mancano compare un segnaposto.
+ * Foto degli eventi: tutte insieme, in un'unica parete sotto i testi.
+ * Basta copiare le foto in src/assets/eventi/ (jpg, png o webp, larghe circa 1200 px e intorno ai 200 KB):
+ * vengono prese in automatico, in ordine di nome file (01-…, 02-…). Le foto si vedono intere, senza tagli.
+ * Il testo alternativo nasce dal nome del file: per un evento nuovo aggiungere qui sotto il suo nome leggibile.
  */
-const eventPhotoFiles = import.meta.glob('../assets/eventi/*.{jpg,jpeg,png,webp}', { eager: true, import: 'default' });
-export const EVENT_PHOTOS = Object.keys(eventPhotoFiles).sort().map((k) => eventPhotoFiles[k]);
+const EVENT_NAMES = {
+  'aws-summit-milano': 'AWS Summit Milano',
+  'aws-community-day': 'AWS Community Day',
+  'aws-community-day-italy': 'AWS Community Day Italy',
+  'come-to-code': 'Come to Code',
+  'data-hackathon-2025': 'Data Hackathon 2025',
+  'data-hackathon-2026': 'Data Hackathon 2026',
+  'global-game-jam-cosenza-2026': 'Global Game Jam Cosenza 2026',
+  'mind-the-gap-2025': 'Mind the Gap 2025',
+  'incontro-devops-italia-2024': 'Incontro DevOps Italia 2024',
+  'incontro-devops-italia-2025': 'Incontro DevOps Italia 2025',
+  'serverless-days-roma-2024': 'ServerlessDays Roma 2024',
+  'eurekalabria-2024': 'Eurekalabria 2024',
+  'talent-garden-cosenza': 'Talent Garden Cosenza',
+  'cloud-champions': 'Cloud Champions',
+  'unical-demacs': t('Università della Calabria', 'University of Calabria'),
+};
+const eventPhotoFiles = import.meta.glob('../assets/eventi/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}', { eager: true, import: 'default' });
+export const EVENT_PHOTOS = Object.keys(eventPhotoFiles).sort().map((k) => {
+  const slug = k.split('/').pop().replace(/\.\w+$/, '').replace(/^\d+-/, '');
+  const name = EVENT_NAMES[slug];
+  return {
+    src: eventPhotoFiles[k],
+    alt: name ? t(`Il team Digiservice a ${name}`, `The Digiservice team at ${name}`) : t('Il team Digiservice a un evento', 'The Digiservice team at an event'),
+  };
+});

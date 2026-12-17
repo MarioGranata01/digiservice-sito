@@ -30,7 +30,7 @@ export const HOME_SHOWCASE = [
   {
     kind: t('Prodotto', 'Product'),
     name: 'Scadenzario',
-    text: t('Gestisci e monitora facilmente scadenze, progetti e attività. Organizza i tuoi impegni, ricevi notifiche sulle scadenze imminenti e tieni tutto sotto controllo con una visualizzazione semplice e intuitiva.', 'Easily manage and monitor deadlines, projects and tasks. Organise your commitments, get notified of upcoming deadlines and keep everything under control with a simple, intuitive view.'),
+    text: t("L'applicazione web che tiene in regola la formazione obbligatoria dei tuoi clienti: aziende, dipendenti, corsi e attestati in un unico archivio, con le scadenze calcolate in automatico.", "The web application that keeps your clients' mandatory training compliant: companies, employees, courses and certificates in a single archive, with deadlines calculated automatically."),
     to: 'scadenzario',
   },
 ];

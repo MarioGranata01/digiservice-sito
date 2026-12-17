@@ -293,29 +293,44 @@
 .nw-author { font: italic 15px var(--fs); color: var(--grigio); }
 .nw-author b { font-style: normal; font-weight: 700; color: var(--ant); }
 
-.nw-evs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-/* Eventi: schede come biglietti (matrice rossa con mese e anno, tacche e linea tratteggiata) */
-.nw-ev { display: grid; grid-template-columns: 112px 1fr; background: #fff; border: 1px solid var(--linea); border-radius: 18px; overflow: hidden; transition: box-shadow .3s; }
-.nw-ev:hover { box-shadow: var(--sh-red); }
-.nw-ev-stub { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 20px 8px; background: var(--grad-rosso); color: #fff; text-align: center; }
-.nw-ev-stub span { font: 600 11px var(--fm); letter-spacing: .1em; text-transform: uppercase; color: var(--corallo); }
-.nw-ev-stub b { font: 800 30px/1 var(--fd); letter-spacing: -.02em; }
-.nw-ev-stub::before, .nw-ev-stub::after { content: ""; position: absolute; right: -11px; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 1px solid var(--linea); }
-.nw-ev-stub::before { top: -12px; }
-.nw-ev-stub::after { bottom: -12px; }
-.nw-ev-body { display: flex; flex-direction: column; gap: 8px; padding: 24px 26px; border-left: 2px dashed var(--linea); }
-.nw-ev h3 { font: 800 20px/1.25 var(--fd); letter-spacing: -.01em; }
-.nw-ev-place { display: inline-flex; align-items: center; gap: 6px; font: 600 11px var(--fm); letter-spacing: .08em; text-transform: uppercase; color: var(--rosso); }
-.nw-ev-place svg { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; }
-.nw-ev p { color: var(--grigio); }
+/* Eventi (blocks/news.js): tre riquadri di testo sfalsati in altezza, il centrale in vinaccia; poi il carosello delle foto */
+.sec.sec-crema { background: var(--crema); }
+.evg { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 2.5cqi, 32px); align-items: start; }
+.sec.evg-sec { padding-bottom: clamp(24px, 2.5cqi, 36px); }
+.sec.evp-sec { padding-top: clamp(24px, 2.5cqi, 36px); }
+.evg article { position: relative; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; background: #fff; border: 1px solid var(--linea); border-radius: 28px; padding: clamp(26px, 3cqi, 40px); box-shadow: 0 24px 50px -36px rgba(var(--rosso-rgb), .35); transition: border-color .3s, opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
+.evg article::before { content: ""; position: absolute; left: clamp(26px, 3cqi, 40px); top: 0; width: 44px; height: 4px; border-radius: 0 0 4px 4px; background: var(--rosso); }
+.evg article:hover { border-color: var(--border-red); }
+.evg article:nth-child(2) { margin-top: clamp(0px, 4cqi, 56px); background: var(--grad-rosso); border-color: transparent; color: #fff; }
+.evg article:nth-child(2)::before { background: var(--corallo); }
+.evg article:nth-child(2) .lab { color: var(--corallo); }
+.evg article:nth-child(2) .lab::before { background: var(--corallo); }
+.evg article:nth-child(2) .r { color: var(--corallo); }
+.evg article:nth-child(2) p { color: rgba(255, 255, 255, .78); }
+.evg article:nth-child(3) { margin-top: clamp(0px, 8cqi, 112px); }
+.evg h3 { font: 800 clamp(21px, 2cqi, 25px)/1.22 var(--fd); letter-spacing: -.02em; }
+.evg p { color: var(--grigio); }
 
-@media (prefers-reduced-motion: reduce) { .nw-card, .nw-ev { transition: none; } .nw-card:hover { transform: none; } }
-@container st (max-width: 640px) {
-  .nw-evs { grid-template-columns: 1fr; }
-  .nw-ev { grid-template-columns: 86px 1fr; }
-  .nw-ev-stub b { font-size: 24px; }
-  .nw-ev-body { padding: 20px; }
+/* Carosello a nastro (components/carousel.js photoStrip): foto tutte alla stessa altezza, intere, circa tre alla volta */
+.ps { position: relative; margin-top: clamp(24px, 3cqi, 40px); }
+.ps-view { overflow: hidden; border-radius: 20px; touch-action: pan-y; cursor: grab; user-select: none; }
+.ps-view:active { cursor: grabbing; }
+.ps-rail { position: relative; display: flex; gap: 14px; width: max-content; will-change: transform; }
+.ps-item { flex: none; margin: 0; height: clamp(240px, 30cqi, 400px); border-radius: 20px; overflow: hidden; background: var(--crema); }
+.ps-item img { display: block; height: 100%; width: auto; pointer-events: none; }
+.ps-prev { left: 14px; }
+.ps-next { right: 14px; }
+.ps--empty { display: grid; place-items: center; min-height: 240px; border: 1.5px dashed rgba(var(--rosso-rgb), .25); border-radius: 20px; }
+.ps--empty span { font: 600 12px var(--fm); letter-spacing: .08em; text-transform: uppercase; color: var(--grigio); }
+
+@media (prefers-reduced-motion: reduce) { .nw-card, .evg article { transition: none; } .nw-card:hover { transform: none; } }
+@container st (max-width: 980px) {
+  .evg { grid-template-columns: 1fr; }
+  .evg article:nth-child(n) { margin-top: 0; }
+  .evg article:nth-child(odd) { margin-right: 28px; }
+  .evg article:nth-child(even) { margin-left: 28px; }
 }
+@container st (max-width: 520px) { .ps-item { height: 240px; } .ps .pc-arrow { width: 38px; height: 38px; } }
 
 /* Lavora con noi: posizioni aperte e candidatura spontanea */
 .jb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }

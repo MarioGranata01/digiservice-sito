@@ -40,6 +40,59 @@
   .pr-row.rev .pr-shot { order: 0; }
 }
 
+/* Scadenzario: anteprime dell'interfaccia in HTML (.sc-ui), frase sul problema, vantaggi raccontati (.sc-row), per chi è (.sc-for) */
+.hero--page .hero-visual:has(> .sc-ui) { aspect-ratio: auto; align-self: center; display: grid; place-items: center; padding: clamp(18px, 4cqi, 44px); background: radial-gradient(closest-side at 75% 25%, rgba(var(--rosso-rgb), .08), transparent), var(--crema); }
+.sc-ui { width: 100%; max-width: 440px; background: #fff; border: 1px solid var(--linea); border-radius: 18px; box-shadow: var(--sh); overflow: hidden; font-size: 14px; text-align: left; }
+.sc-ui-h { display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-bottom: 1px solid var(--linea); background: var(--nebbia); }
+.sc-ui-h b { font: 700 13.5px var(--fd); color: var(--ink); }
+.sc-ui-dots { display: flex; gap: 5px; }
+.sc-ui-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--linea); }
+.sc-ui-sub { padding: 12px 16px 0; color: var(--grigio); font-size: 13px; }
+.sc-ui-list { list-style: none; margin: 0; padding: 6px 0; }
+.sc-ui-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 16px 11px 13px; border-left: 3px solid transparent; }
+.sc-ui-list li + li { box-shadow: inset 0 1px 0 var(--nebbia); }
+.sc-ui-list li.is-urgent { border-left-color: var(--rosso); }
+.sc-ui-who { display: flex; flex-direction: column; min-width: 0; }
+.sc-ui-who b { font-weight: 600; color: var(--ink); }
+.sc-ui-who small { color: var(--grigio); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sc-ui-list em { flex: none; font: normal 600 12px var(--fm); color: var(--grigio); white-space: nowrap; padding: 4px 10px; border-radius: 999px; background: var(--nebbia); }
+.sc-ui-list .is-urgent em { background: var(--rosso-t); color: var(--rosso); }
+.sc-ui-file { flex: 0 1 auto; max-width: 48%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 11.5px var(--fm); color: var(--ant); border: 1px dashed var(--linea); border-radius: 8px; padding: 4px 8px; }
+.sc-ui-foot { padding: 12px 16px; border-top: 1px solid var(--linea); font: 700 12.5px var(--fd); color: var(--rosso); }
+.sc-ui-field { padding: 16px 16px 0; }
+.sc-ui-field small, .sc-ui-calc small { display: block; font: 600 10.5px var(--fm); letter-spacing: .1em; text-transform: uppercase; color: var(--grigio); margin-bottom: 7px; }
+.sc-ui-opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.sc-ui-opts span { padding: 5px 11px; border: 1px solid var(--linea); border-radius: 999px; font-size: 12.5px; color: var(--ant); }
+.sc-ui-opts .on { background: var(--rosso); border-color: var(--rosso); color: #fff; }
+.sc-ui-calc { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; margin: 16px; padding: 14px 16px; background: var(--crema); border-radius: 12px; }
+.sc-ui-calc b { font: 700 15px var(--fd); color: var(--ink); white-space: nowrap; }
+.sc-ui-due b { color: var(--rosso); }
+.sc-ui-arrow { position: relative; width: 26px; height: 2px; background: var(--rosso); }
+.sc-ui-arrow::after { content: ""; position: absolute; right: 0; top: -4px; width: 8px; height: 8px; border: solid var(--rosso); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+.sc-ui-filter { padding: 12px 16px 0; }
+.sc-ui-filter span { display: inline-block; font: 600 12px var(--fm); padding: 5px 11px; border-radius: 999px; background: var(--rosso-t); color: var(--rosso); }
+
+.sec.sc-sec-statement { background: var(--crema); }
+.sc-statement { max-width: 940px; }
+.sc-statement p { margin-top: 18px; font: 600 clamp(21px, 2.5cqi, 31px)/1.42 var(--fd); letter-spacing: -.02em; color: var(--ink); }
+
+.sc-why { display: flex; flex-direction: column; gap: clamp(56px, 7cqi, 112px); }
+.sc-row { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5cqi, 80px); align-items: center; }
+.sc-row.rev .sc-row-ui { order: -1; }
+.sc-row-tx { display: flex; flex-direction: column; gap: 14px; }
+.sc-row-tx > p { color: var(--grigio); font-size: 16.5px; }
+.sc-row-ui { display: grid; place-items: center; padding: clamp(20px, 3.5cqi, 44px); border-radius: 28px; background: radial-gradient(closest-side at 80% 20%, rgba(var(--rosso-rgb), .07), transparent), var(--crema); }
+
+.sc-for { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(24px, 5cqi, 72px); align-items: start; }
+.sc-for .h2 { margin-top: 14px; }
+.sc-for-lead { font-size: 18.5px; line-height: 1.6; color: var(--ink); }
+.sc-for-lead + p { margin-top: 16px; color: var(--grigio); }
+
+@container st (max-width: 980px) {
+  .sc-row, .sc-for { grid-template-columns: 1fr; }
+  .sc-row.rev .sc-row-ui { order: 0; }
+}
+
 /* TimeSheet: pannello Cantieri con riferimenti normativi */
 .ts-site { background: var(--grad-rosso); color: #fff; border-radius: 28px; padding: clamp(28px, 4cqi, 56px); display: grid; grid-template-columns: 1.7fr 1fr; gap: clamp(24px, 4cqi, 56px); align-items: start; }
 .ts-site .lab { color: var(--corallo); }
