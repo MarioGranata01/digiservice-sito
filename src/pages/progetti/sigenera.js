@@ -34,9 +34,9 @@ const role = () => `<div class="sg-role">
 <div class="sg-role-pts">${SG_ROLE.points.map(({ title, text }, i) => `<div><span>${String(i + 1).padStart(2, '0')}</span><h3>${title}</h3><p>${text}</p></div>`).join('')}</div>
 <p class="sg-role-note">${SG_ROLE.note}</p></div>`;
 
-const partners = () => `<div class="sg-partners">${each(SG_PARTNERS, (p) => `<article><figure><img src="${p.logo}" alt="${p.name}" loading="lazy"></figure>
+const partners = () => `<div class="sg-partners">${each(SG_PARTNERS, (p) => `<article><a class="sg-logo-link" href="${p.url}" target="_blank" rel="noopener" aria-label="${t('Vai al sito di', 'Visit the website of')} ${p.name}"><figure><img src="${p.logo}" alt="${p.name}" loading="lazy"></figure></a>
 <small>${p.kind}</small><h3>${p.name}</h3><p>${p.text}</p></article>`)}</div>
-<div class="sg-collab"><h3>${t('Collaboratori qualificati', 'Qualified collaborators')}</h3>${each(SG_COLLABORATORS, (c) => `<p><b>${c.name}</b> ${c.text}</p>`)}</div>`;
+<div class="sg-collab"><h3>${t('Collaboratori qualificati', 'Qualified collaborators')}</h3>${each(SG_COLLABORATORS, (c) => `<p><b><a href="${c.url}" target="_blank" rel="noopener">${c.name}</a></b> ${c.text}</p>`)}</div>`;
 
 export default () => [
   hero({
