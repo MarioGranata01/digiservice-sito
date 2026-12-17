@@ -1,13 +1,17 @@
 import { t } from '../lib/i18n.js';
+import imgCorsi from '../assets/prodotti/scadenzario/corsi.png';
+import imgDipendente from '../assets/prodotti/scadenzario/dipendente-corsi-ritaglio.png';
+import imgHero from '../assets/prodotti/scadenzario/dashboard-scadenze.png';
+import imgDashboard from '../assets/prodotti/scadenzario/dashboard-ritaglio.png';
 
 /*
  * Contenuti della pagina Scadenzario.
  * Fonte: testi forniti da Digiservice (dicembre 2026). Il prodotto non ha un sito ufficiale:
- * l'unica azione è la richiesta di una demo. Niente prezzi né screenshot finché non vengono forniti.
+ * l'unica azione è la richiesta di una demo. Niente prezzi.
  *
- * Al posto degli screenshot la pagina mostra piccole anteprime dell'interfaccia disegnate in HTML.
- * Nomi di persone e aziende nelle anteprime sono INVENTATI, solo d'esempio: quando arriveranno
- * gli screenshot veri, sostituirle (vedi showcaseRows in components/product.js).
+ * Le tre sezioni usano screenshot reali (assets/prodotti/scadenzario/) con nomi, aziende, corsi e numeri INVENTATI:
+ * ritoccati a partire dagli originali, che restano in _originali/ (ignorata da git, non pubblicare).
+ * Anche l'immagine in apertura è un ritaglio della dashboard (dashboard-scadenze.png).
  */
 
 export const SC_HERO = {
@@ -16,23 +20,12 @@ export const SC_HERO = {
     'Aziende, dipendenti, corsi e attestati in un unico archivio. Scadenzario calcola da solo quando ogni corso va rinnovato e ti mostra in anticipo chi deve ripeterlo.',
     'Companies, employees, courses and certificates in a single archive. Scadenzario works out when each course needs renewing and shows you in advance who has to repeat it.',
   ),
+  image: imgHero,
+  imageAlt: t('Il riquadro dei corsi in scadenza nella dashboard di Scadenzario', 'The expiring courses panel on the Scadenzario dashboard'),
 };
 
-/* Anteprima in apertura: la dashboard con i corsi in scadenza entro 30 giorni */
-export const SC_HERO_UI = {
-  title: t('In scadenza entro 30 giorni', 'Expiring within 30 days'),
-  rows: [
-    { name: 'Giulia Bianchi', course: t('Formazione preposti', 'Supervisor training'), company: 'Alfa Costruzioni', when: t('tra 6 giorni', 'in 6 days'), urgent: true },
-    { name: 'Marco Esposito', course: 'HACCP', company: 'Beta Alimentari', when: t('tra 11 giorni', 'in 11 days'), urgent: true },
-    { name: 'Sara Greco', course: t('Formazione specifica, rischio alto', 'Specific training, high risk'), company: 'Alfa Costruzioni', when: t('tra 19 giorni', 'in 19 days') },
-    { name: 'Luca Romano', course: t('Diisocianati, livello base', 'Diisocyanates, basic level'), company: 'Gamma Vernici', when: t('tra 27 giorni', 'in 27 days') },
-  ],
-  foot: t('Tutte le scadenze dei prossimi 120 giorni', 'All deadlines for the next 120 days'),
-};
-
-/* Il problema, in una frase sola */
+/* Il problema, in poche righe: compare nell'apertura, sotto la descrizione */
 export const SC_STATEMENT = {
-  label: t('Perché nasce', 'Why it exists'),
   text: t(
     'Seguire la formazione di decine di aziende con fogli Excel, promemoria e cartelle sparse vuol dire rischiare di perdere una scadenza. E una scadenza persa {può costare cara}: un lavoratore non formato, una sanzione durante un controllo, un cliente insoddisfatto.',
     'Tracking the training of dozens of companies with Excel sheets, reminders and scattered folders means risking a missed deadline. And a missed deadline {can be costly}: an untrained worker, a fine at an inspection, a dissatisfied client.',
@@ -41,7 +34,7 @@ export const SC_STATEMENT = {
 
 /*
  * I vantaggi, raccontati uno per uno accanto a un'anteprima dell'interfaccia.
- * ui.kind: 'calc' (calcolo della scadenza) | 'person' (scheda dipendente) | 'list' (elenco scadenze filtrato)
+ * ui: { kind: 'shot', src, alt } = screenshot reale con dati INVENTATI (originali in assets/prodotti/scadenzario/_originali, non pubblicare)
  */
 export const SC_WHY = [
   {
@@ -51,18 +44,7 @@ export const SC_WHY = [
       "Per ogni corso indichi una volta la validità: uno, due, tre o cinque anni, oppure i mesi che servono. Poi basta registrare la data in cui il dipendente l'ha conseguito. Scadenzario fa il conto e, quando il rinnovo si avvicina, lo porta in dashboard con largo anticipo. Niente calendari, niente fogli di calcolo.",
       'For each course you set its validity once: one, two, three or five years, or whatever number of months it needs. Then you just record the date the employee completed it. Scadenzario does the maths and, as the renewal approaches, brings it to the dashboard well in advance. No calendars, no spreadsheets.',
     ),
-    ui: {
-      kind: 'calc',
-      course: t('Formazione preposti', 'Supervisor training'),
-      person: 'Giulia Bianchi · Alfa Costruzioni',
-      validityLabel: t('Validità', 'Validity'),
-      validity: [t('1 anno', '1 year'), t('2 anni', '2 years'), t('3 anni', '3 years'), t('5 anni', '5 years'), t('mesi', 'months')],
-      selected: 1,
-      doneLabel: t('Conseguito il', 'Completed on'),
-      done: t('14 feb 2025', '14 Feb 2025'),
-      dueLabel: t('Scade il', 'Expires on'),
-      due: t('14 feb 2027', '14 Feb 2027'),
-    },
+    ui: { kind: 'shot', src: imgCorsi, alt: t('Il catalogo dei corsi di Scadenzario, con la validità di ciascuno', 'The Scadenzario course catalogue, with the validity of each course') },
   },
   {
     label: t('Tutto in un unico posto', 'Everything in one place'),
@@ -71,15 +53,7 @@ export const SC_WHY = [
       "Aziende, dipendenti, corsi e attestati non sono più sparsi tra file e cartelle. Ogni lavoratore ha la sua scheda, con il rapporto di lavoro, i corsi frequentati e i relativi attestati. Così, quando arriva un'ispezione o un cliente chiede un documento, lo ritrovi in pochi secondi.",
       'Companies, employees, courses and certificates are no longer scattered across files and folders. Every worker has their own record, with their employment details, the courses they have taken and the related certificates. So when an inspection comes or a client asks for a document, you find it in seconds.',
     ),
-    ui: {
-      kind: 'person',
-      name: 'Giulia Bianchi',
-      meta: t('Alfa Costruzioni · Preposto · Tempo indeterminato', 'Alfa Costruzioni · Supervisor · Permanent contract'),
-      courses: [
-        { course: t('Formazione preposti', 'Supervisor training'), due: t('scade il 14 feb 2027', 'expires 14 Feb 2027'), file: 'attestato-preposti.pdf', urgent: true },
-        { course: t('Formazione specifica, rischio alto', 'Specific training, high risk'), due: t('scade il 9 mar 2029', 'expires 9 Mar 2029'), file: 'attestato-rischio-alto.pdf' },
-      ],
-    },
+    ui: { kind: 'shot', src: imgDipendente, alt: t('La scheda dei corsi di un dipendente, con data di conseguimento, scadenza e attestato', 'A single employee\'s course record, with completion date, expiry and certificate') },
   },
   {
     label: t('Più opportunità commerciali', 'More business opportunities'),
@@ -88,17 +62,7 @@ export const SC_WHY = [
       "Per chi fa formazione, sapere in anticipo chi deve rinnovare vuol dire proporre il corso al momento giusto. Filtri le scadenze dei prossimi mesi per azienda, raggruppi più rinnovi in un'unica sessione e arrivi dal cliente prima che sia lui a chiamarti. Anche con centinaia di aziende e migliaia di dipendenti.",
       "For training providers, knowing in advance who needs to renew means offering the course at the right time. You filter the coming months' deadlines by company, group several renewals into a single session and reach the client before they have to call you. Even with hundreds of companies and thousands of employees.",
     ),
-    ui: {
-      kind: 'list',
-      title: t('Prossimi 120 giorni', 'Next 120 days'),
-      filter: 'Alfa Costruzioni',
-      rows: [
-        { name: 'Giulia Bianchi', course: t('Formazione preposti', 'Supervisor training'), when: t('14 feb', '14 Feb'), urgent: true },
-        { name: 'Sara Greco', course: t('Formazione specifica, rischio alto', 'Specific training, high risk'), when: t('27 feb', '27 Feb') },
-        { name: 'Paolo Ricci', course: t('Formazione specifica, rischio alto', 'Specific training, high risk'), when: t('3 mar', '3 Mar') },
-        { name: 'Anna Conti', course: t('Formazione preposti', 'Supervisor training'), when: t('22 mar', '22 Mar') },
-      ],
-    },
+    ui: { kind: 'shot', src: imgDashboard, alt: t('La dashboard di Scadenzario con i corsi in scadenza nei prossimi 120 giorni', 'The Scadenzario dashboard with courses expiring in the next 120 days') },
   },
 ];
 

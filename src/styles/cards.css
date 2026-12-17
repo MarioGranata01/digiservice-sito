@@ -57,10 +57,14 @@
 .certs { margin-top: clamp(32px, 4cqi, 48px); scroll-margin-top: 120px; background: var(--grad-rosso); color: #fff; border-radius: 28px; padding: clamp(32px, 4cqi, 52px); display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(32px, 4.5cqi, 64px); align-items: start; }
 .certs .lab { color: var(--corallo); }
 .certs .lab::before { background: var(--corallo); }
-.certs-l { display: flex; flex-direction: column; gap: 24px; }
-.certs-logos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.certs-logos figure { margin: 0; background: #fff; border-radius: 18px; height: 120px; padding: 18px; display: flex; align-items: center; justify-content: center; box-shadow: 0 24px 40px -28px rgba(0, 0, 0, .5); }
+.certs-l { min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+.certs-logos { min-width: 0; max-width: 100%; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.certs-track { display: flex; gap: 12px; width: max-content; animation: certs-scroll 45s linear infinite; }
+.certs-logos figure { flex: none; margin: 0; background: #fff; border-radius: 18px; width: 150px; height: 120px; padding: 18px; display: flex; align-items: center; justify-content: center; box-shadow: 0 24px 40px -28px rgba(0, 0, 0, .5); }
 .certs-logos img { display: block; max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; }
+@keyframes certs-scroll { to { transform: translateX(calc(-50% - 6px)); } }
+/* Con «riduci movimento» i loghi non scorrono: vanno a capo e si vedono tutti, senza la copia */
+@media (prefers-reduced-motion: reduce) { .certs-logos { -webkit-mask-image: none; mask-image: none; } .certs-track { animation: none; width: auto; flex-wrap: wrap; } .certs-logos figure[aria-hidden] { display: none; } }
 .certs-row { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 18px 0; border-top: 1px solid rgba(255, 255, 255, .16); }
 .certs-row h3 { font: 700 19px/1.25 var(--fd); letter-spacing: -.01em; }
 .certs-row small { display: block; font: 400 13.5px/1.4 var(--fb); color: rgba(255, 255, 255, .68); margin-top: 3px; }
@@ -97,6 +101,6 @@
 @container st (max-width: 640px) {
   .vals { grid-template-columns: 1fr; }
   .card--wide { flex-direction: column; }
-  .certs-logos figure { height: 96px; padding: 14px; }
+  .certs-logos figure { width: 124px; height: 96px; padding: 14px; }
   .certs-list ul { grid-template-columns: 1fr; }
 }

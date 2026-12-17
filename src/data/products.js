@@ -19,7 +19,7 @@ export const HOME_SHOWCASE = [
     kind: t('Prodotto', 'Product'),
     name: 'TimeSheet Connect',
     text: t("La soluzione cloud per la gestione integrata dei dipendenti e dei cantieri. Semplifica presenze, turni, richieste e attività del personale, monitorando badge di cantiere, commesse e risorse in un'unica piattaforma.", 'The cloud solution for integrated management of staff and construction sites. It simplifies attendance, shifts, requests and staff activities, while tracking site badges, contracts and resources in a single platform.'),
-    to: 'timesheet-connect-cloud',
+    to: 'timesheet-connect',
   },
   {
     kind: t('Prodotto', 'Product'),

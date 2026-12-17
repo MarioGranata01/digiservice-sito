@@ -57,6 +57,13 @@ export function initRouter({ outlet, header, footer, previewBar }) {
     $('.fmsg', e.target).textContent = String(t('Anteprima: il modulo non invia dati.', 'Preview: this form does not send any data.'));
   });
 
+  // Campo «file»: mostra il nome del file scelto (o il testo iniziale)
+  outlet.addEventListener('change', (e) => {
+    if (!e.target.matches('.fl-in')) return;
+    const name = $('.fl-name', e.target.parentNode);
+    name.textContent = e.target.files[0]?.name ?? name.dataset.empty;
+  });
+
   // Filtri: solo stato visivo
   outlet.addEventListener('click', (e) => {
     const btn = e.target.closest('.filters button');

@@ -16,6 +16,10 @@ const field = (f, formId) => {
       return `<label>${f.label}<select class="inp sel" id="${id}" name="${f.name}">${each(f.options, (o) => `<option>${o}</option>`)}</select></label>`;
     case 'privacy':
       return `<label class="pv"><input type="checkbox" id="${id}" name="${f.name}"> ${f.label}</label>`;
+    case 'file': {
+      const empty = t('Nessun file selezionato', 'No file selected');
+      return `<label>${f.label}<span class="fl-box"><input class="fl-in" id="${id}" name="${f.name}" type="file"><span class="fl-btn">${t('Scegli file', 'Choose file')}</span><span class="fl-name" data-empty="${empty}">${empty}</span></span></label>`;
+    }
     default:
       return `<label>${f.label}<input class="inp" id="${id}" name="${f.name}" type="${f.type}"${ac}></label>`;
   }

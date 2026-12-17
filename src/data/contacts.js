@@ -14,7 +14,7 @@ export const CONTACT_PAGE = {
 export const REQUEST_TYPES = [
   t('Richiesta di consulenza', 'Consulting request'),
   t('Informazioni su un servizio', 'Information about a service'),
-  t('Demo di TimeSheet Connect Cloud', 'TimeSheet Connect Cloud demo'),
+  t('Demo di TimeSheet Connect', 'TimeSheet Connect demo'),
   t('Collaborazione su progetti di ricerca', 'Research project collaboration'),
   t('Altro', 'Other'),
 ];

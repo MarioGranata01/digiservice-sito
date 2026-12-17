@@ -2,10 +2,10 @@ import { $, $$ } from '../lib/html.js';
 
 /*
  * Barra grigia di anteprima (solo per la bozza, non fa parte del sito finale):
- * URL previsto della pagina, link alla mappa, selettore Desktop / Tablet / Mobile.
+ * Solo il selettore Desktop / Tablet / Mobile.
  */
 export function initPreviewBar() {
-  const bar = $('.bar'), stage = $('#stage'), urlEl = $('#urlp');
+  const bar = $('.bar'), stage = $('#stage');
 
   $$('[data-dev]').forEach((b) => b.addEventListener('click', () => {
     stage.dataset.v = b.dataset.dev;
@@ -17,7 +17,5 @@ export function initPreviewBar() {
   setHeight();
   new ResizeObserver(setHeight).observe(bar);
 
-  return {
-    setUrl: (url) => { urlEl.textContent = url ? `URL previsto: ${url}` : 'Indice della bozza'; },
-  };
+  return { setUrl: () => {} };
 }

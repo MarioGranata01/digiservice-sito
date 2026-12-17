@@ -42,7 +42,7 @@ export const EXTERNAL = {
  */
 export const FIGURES = [
   { value: '2022', label: t('Anno di fondazione', 'Founded'), from: 2000 },
-  { value: '10+', label: t('Anni di esperienza', 'Years of experience') },
+  { value: '10+', label: t('Anni di esperienza del team', 'Years of team experience') },
   { value: '7', label: t('Aree di competenza', 'Areas of expertise') },
 ];
 

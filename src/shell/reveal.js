@@ -11,7 +11,7 @@ const TARGETS = [
   '.head-row', '.about-tx', '.about-values',
   '.svc-grid .card',
   '.pt-main', '.pt-box', '.pt-prod',
-  '.sc-statement', '.sc-row-tx', '.sc-row-ui',
+  '.sc-row-tx', '.sc-row-ui',
   '.evg article', '.ps',
   '.ft-cta', '.ft .g > div',
 ].join(',');
