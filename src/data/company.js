@@ -9,6 +9,8 @@ export const COMPANY = {
   city: 'Rende (CS)',
   address: ['Via Finlandia, 5', 'Contrada Cutura', '87036 Rende (CS)'],
   email: 'info@digiservice-solutions.it',
+  phone: '+39 380 594 2056',
+  phoneLink: '+393805942056',
   website: 'www.digiservice-solutions.it',
   social: ['LinkedIn', 'Facebook', 'Instagram'],
   socialUrls: {

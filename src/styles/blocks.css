@@ -332,6 +332,24 @@
 @media (prefers-reduced-motion: reduce) { .jb-card { transition: none; } }
 @container st (max-width: 980px) { .jb-apply { grid-template-columns: 1fr; } }
 
+/* Contatti: riferimenti a sinistra, modulo su pannello bianco a destra */
+.ctc { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(28px, 5cqi, 72px); align-items: start; }
+.ctc-info .lab { margin-bottom: 8px; }
+.ctc-row { display: flex; gap: 16px; align-items: flex-start; padding: 20px 0; border-bottom: 1px solid var(--linea); }
+.ctc-ic { display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; border-radius: 12px; background: var(--rosso-t); }
+.ctc-ic svg { width: 20px; height: 20px; fill: none; stroke: var(--rosso); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ctc-lab { font: 600 11px var(--fm); letter-spacing: .12em; text-transform: uppercase; color: var(--grigio); margin-bottom: 4px; }
+.ctc-val { font-weight: 500; color: var(--ink); line-height: 1.5; }
+.ctc-val a[href^="mailto"], .ctc-val a[href^="tel"] { color: var(--rosso); font-weight: 600; }
+.ctc-val a[href^="mailto"]:hover, .ctc-val a[href^="tel"]:hover { color: var(--rosso-h); }
+.ctc-val .ft-social { margin-top: 6px; }
+.ctc-legal { margin-top: 18px; font-size: 13px; color: var(--grigio); }
+.ctc-form { background: #fff; border: 1px solid var(--linea); border-radius: 28px; padding: clamp(24px, 3.5cqi, 44px); position: relative; overflow: hidden; }
+.ctc-form::before { content: ""; position: absolute; left: 0; top: 0; width: 56px; height: 4px; background: var(--rosso); }
+.ctc-form .h2 { margin: 12px 0 22px; }
+.ctc-form .fc { margin: 0; padding: 0; background: none; box-shadow: none; backdrop-filter: none; border-radius: 0; }
+@container st (max-width: 980px) { .ctc { grid-template-columns: minmax(0, 1fr); } }
+
 /* Carosello di foto (components/carousel.js), es. in apertura della pagina Eventi */
 .hero-visual:has(.pc) { background: var(--crema); }
 .pc { position: absolute; inset: 0; }
