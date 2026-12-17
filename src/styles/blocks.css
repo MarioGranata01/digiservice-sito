@@ -79,7 +79,7 @@
 .svc-grid .card { border-radius: 20px; }
 .svc-grid .card:hover { transform: translateY(-4px); }
 .svc-card { position: relative; }
-.svc-ph { margin: 0; aspect-ratio: 4 / 3; overflow: hidden; background: var(--nebbia); }
+.svc-ph { margin: 0; aspect-ratio: 3 / 2; overflow: hidden; background: var(--nebbia); }
 .svc-ph img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
 .svc-card:hover .svc-ph img, .svc-card.is-live .svc-ph img { transform: scale(1.04); }
 /* Segnaposto finché non c'è la foto vera (src/assets/servizi/) */

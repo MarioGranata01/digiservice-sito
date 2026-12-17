@@ -12,11 +12,14 @@ const photos = import.meta.glob('../assets/servizi/*.{jpg,jpeg,png,webp}', { eag
 /* ?inline: le illustrazioni entrano nella pagina come testo, così nessuna estensione del browser può bloccarne l'indirizzo */
 const drawings = import.meta.glob('../assets/servizi/illustrazioni/*.svg', { eager: true, import: 'default', query: '?inline' });
 
+/* Icone della home e della pagina Servizi (src/assets/home/<id>.jpg): hanno la precedenza sulle card */
+const homeIcons = import.meta.glob('../assets/home/*.{jpg,jpeg,png,webp}', { eager: true, import: 'default' });
+
 const byId = (files, id) =>
   Object.entries(files).find(([path]) => path.split('/').pop().replace(/\.\w+$/, '') === id)?.[1];
 
 /* La foto vera ha la precedenza sull'illustrazione provvisoria */
-export const servicePhoto = (id) => byId(photos, id) ?? byId(drawings, id);
+export const servicePhoto = (id) => byId(homeIcons, id) ?? byId(photos, id) ?? byId(drawings, id);
 
 /* Solo la foto vera (src/assets/servizi/<id>.jpg), senza illustrazione */
 export const serviceRealPhoto = (id) => byId(photos, id);

@@ -123,7 +123,8 @@
 
 /* Archiviart: copertina del passaporto e pannello della ricerca */
 .aa-pass { margin: 0 auto; width: min(340px, 100%); }
-.aa-pass img { display: block; width: 100%; height: auto; filter: drop-shadow(0 24px 40px rgba(var(--rosso-rgb), .12)); }
+.aa-pass img { display: block; width: 100%; height: auto; }
+.hero-visual:has(.aa-pass) { background: #fff; border: 0; aspect-ratio: auto; display: grid; place-items: center; padding: clamp(12px, 3cqi, 32px) 0; overflow: visible; } /* sfondo bianco, nessun bordo dietro il passaporto */
 .aa-search { background: var(--grad-rosso); color: #fff; border-radius: 28px; padding: clamp(28px, 4cqi, 56px); display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(24px, 4cqi, 64px); align-items: center; }
 .aa-search .lab { color: var(--corallo); }
 .aa-search .lab::before { background: var(--corallo); }
@@ -182,7 +183,10 @@
 
 .sg-partners { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .sg-partners article { background: #fff; border: 1px solid var(--linea); border-radius: 24px; padding: 24px 26px; display: flex; flex-direction: column; gap: 6px; }
-.sg-partners figure { margin: 0 0 14px; height: 96px; display: flex; align-items: center; justify-content: center; border-radius: 16px; background: #fff; border: 1px solid var(--linea); padding: 18px 22px; overflow: hidden; }
+.sg-logo-link { display: block; border-radius: 16px; }
+.sg-logo-link:hover figure, .sg-logo-link:focus-visible figure { border-color: var(--rosso); }
+.sg-collab b a:hover { color: var(--rosso); text-decoration: underline; }
+.sg-partners figure { transition: border-color .3s; margin: 0 0 14px; height: 96px; display: flex; align-items: center; justify-content: center; border-radius: 16px; background: #fff; border: 1px solid var(--linea); padding: 18px 22px; overflow: hidden; }
 .sg-partners img { display: block; max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; }
 .sg-partners small { font: 600 11px var(--fm); letter-spacing: .1em; text-transform: uppercase; color: var(--rosso); }
 .sg-partners h3 { font: 800 19px/1.25 var(--fd); }

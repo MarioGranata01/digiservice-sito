@@ -1,0 +1,8 @@
+Icone delle card dei servizi (home e pagina Servizi).
+
+Un file per servizio, con il nome dell'id del servizio (.png con sfondo trasparente, oppure .jpg):
+  consulenza-ict, cloud-solutions, data-analytics, cyber-security,
+  sviluppo-software, devops, intelligenza-artificiale
+Formato 3:2 (orizzontale), circa 540x360 px, icona centrata con un po' di margine.
+Hanno la precedenza sulle foto di src/assets/servizi/ e sulle illustrazioni provvisorie.
+Il foglio originale con tutte e sette le icone e' in _sorgenti/ (non entra nel sito).
